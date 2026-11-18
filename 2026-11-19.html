@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-11-19</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>勝ち続ける会社は「持つもの」より「組み替える力」で勝つ</h1>
+  <p class="meta">David J. Teece, Gary Pisano, Amy Shuen / 1997 / 戦略
+    <br>Dynamic Capabilities and Strategic Management</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-11-19.html" data-title="勝ち続ける会社は「持つもの」より「組み替える力」で勝つ" data-kind="paper" data-date="2026-11-19" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">変化の時代の優位は、資源の量ではなく組み替える速さで決まる</div>
+  <div class="hook"><p>この論文が出た頃、戦略論には二つの主流がありました。一つは「儲かる業界を選び、有利な位置に立て」という考え方です。もう一つは「他社が真似できない資源を持て」という考え方です。</p><p>著者たちは、どちらも変化の速い時代の勝ち負けを説明しきれないと指摘しました。論文の冒頭では、IBM、テキサス・インスツルメンツ、フィリップスといった大企業の例が挙がります。こうした会社は価値ある技術を大量に貯め込みましたが、それだけでは優位が続きませんでした。</p><p>勝ったのは、素早く反応し、柔軟に新製品を出し、社内外の力を組み替えられる会社でした。「何を持っているか」から「どう組み替えるか」へ問いを移したことが、この論文が数十年たっても経営学で最も引用される論文の一つであり続ける理由です。</p></div>
+
+  <h2>問い</h2>
+  <p>問いは「環境が速く変わる中で、なぜ一部の会社だけが優位を作り、作り直し続けられるのか」です。</p><p>この問いが難しいのは、優位の源泉そのものが時間とともに古くなるからです。昨日の強みが、今日は変化を妨げる重荷になることがあります。</p><p>さらに、組織の「やり方」は目に見えにくく、帳簿にも載りません。何が優位を生んでいるのかを外から特定しにくいのです。そのうえ、変化への対応力を「持っている」と言えるのは、たいてい結果が出た後になります。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>これはデータを集めて検証した論文ではありません。**理論的な枠組みを提示した概念論文**です。</p><p>組み立ては次の順序です。</p><ul class="blist"><li>既存の戦略論を三つに整理する（業界構造で儲けが決まるとする考え方、ライバルとの駆け引きを重視する考え方、社内資源を重視する考え方）</li><li>それぞれが変化の速い環境で何を説明できないかを示す</li><li>第四の見方として「動的能力」を定義する</li><li>それを支える要素を「進め方・立ち位置・来歴」の三つに分ける</li></ul><p>置いている前提は三つです。会社の知識の多くは言葉にしにくい。組織のやり方は市場で売り買いできない。過去の選択がこの先の選択肢を縛る。</p><p>証拠には、先行研究の事例を使っています。たとえば自動車の製品開発の研究、品質の会社間の差を調べた研究、技術の構成が変わると既存の強者がつまずくことを示した研究などです。著者自身が新しいデータを取ったわけではありません。</p><p>結論は検証済みの法則ではなく、「こう考えると説明がつく」という枠組みとして示されています。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">優位の源泉は資源の量ではなく「組み替える力」にある</div><div class="dt"><p>著者たちは動的能力を「変化の速い環境に対応するため、社内外の力をまとめ、作り、組み替える能力」と定義しました。</p><p>「動的」とは、環境の変化に合わせて力を作り直すことを指します。「能力」とは、社内外の技術や資源をまとめて動かす経営の役割を指します。</p><p>資源を持つだけでは足りません。資源は古くなるし、ライバルも追いつくからです。優位を続けるのは、それを素早くまとめ直せる組織です。</p></div></div><div class="find"><div class="pt">一つ目の要素「進め方」：調整、学習、組み替え</div><div class="dt"><p>会社の仕事のやり方（決まった手順や慣行）が中核にあります。著者はその役割を三つに分けました。</p><ul class="blist"><li>調整・統合：社内の活動や社外の取引先をうまく噛み合わせる</li><li>学習：試行錯誤を繰り返し、仕事を速く、上手にする。個人だけでなく組織として身につける</li><li>組み替え：環境の変化を見て、資産の組み合わせを変える</li></ul><p>同じ設備を持っていても、こうした進め方の差で品質や開発の速さに大きな差が出ることを、先行研究が示していました。</p></div></div><div class="find"><div class="pt">二つ目の要素「立ち位置」：今持っている資産の束</div><div class="dt"><p>進め方が使える材料は、会社が今持っている資産です。著者は次のような種類を挙げています。</p><ul class="blist"><li>技術の資産</li><li>補完的な資産（技術を製品として売るのに必要な製造・販売網など）</li><li>資金、評判</li><li>組織の構造、制度、市場での位置</li><li>どこまでを自社でやるかという範囲</li></ul><p>これらの多くは帳簿上の値では測れず、売り買いもしにくいものです。優位を生むのは資産そのものより、それらが噛み合った組み合わせです。</p></div></div><div class="find"><div class="pt">三つ目の要素「来歴」：過去が未来の選択肢を縛る</div><div class="dt"><p>会社が次に進める方向は、それまでの歩みに左右されます。これを「経路依存」と呼びます。学習は、過去にやったことに近い領域でしか効率よく進まないからです。</p><p>もう一つの条件は、その分野にどれだけ技術的な伸びしろが残っているかです。</p><p>つまり戦略は「どこへでも行ける中から最適を選ぶ」ものではありません。限られた道の中から選ぶものです。会社が持っているものに縛られる、という見方になります。</p></div></div><div class="find"><div class="pt">優位が続くのは、真似も移植も難しいから</div><div class="dt"><p>著者は「複製しにくさ」と「模倣しにくさ」を区別しました。</p><ul class="blist"><li>複製：自社の別の拠点で同じ力を再現すること。暗黙の知識が多いと、社内でさえ難しい</li><li>模倣：他社が同じ力を再現すること。何が効いているかが外から見えず、多くの要素が絡み合うため、さらに難しい</li></ul><p>こうした力は市場で買えません。そのため時間をかけて社内で育てるしかなく、それが優位を長続きさせます。逆に言えば、急いで手に入れることもできません。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>理屈の出発点は、会社の強みの多くが「言葉にしにくい知識」だという点です。熟練、部門間の阿吽の呼吸、取引先との連携の仕方などは、マニュアルにしきれません。</p><p>言葉にできないものは、売り買いできません。買えないものは、社内で育てるしかありません。育てるには時間がかかり、過去にやってきたことの延長でしか効率よく育ちません。ここから「来歴が未来を縛る」という結論が出ます。</p><p>一方で、変化の速い環境では、手に入る超過利益は新しいことを最初にやった者への一時的なものです。追いつかれれば消えます。だから、一度強みを作って守るだけでは足りません。作り直し続ける必要があります。</p><p>ところが、作り直しには逆向きの力が働きます。これまでうまくいった仕事のやり方ほど、組織に深く根づきます。根づいたやり方は、環境が変わると硬直の原因になります。</p><p>そこで差がつくのは、次の三点です。</p><ul class="blist"><li>市場と技術の変化を絶えず見張っているか</li><li>資産の組み合わせを変える手順を組織が持っているか</li><li>その変更を素早く行えるか</li></ul><p>著者はこれを、戦略の考え方そのものの転換として示しました。業界の選び方や駆け引きの前に、自社がどんな力を育て、どう組み替えられるかが優位を決めるのです。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>第一の批判は、同語反復の疑いです。「変化に適応できた会社は適応能力があった」となりやすく、事前に測って予測する方法が原論文には乏しいものでした。後年、測れないので検証できないという批判が繰り返されました。</p><p>第二に、アイゼンハートとマーティン（2000年）が反論しました。彼らの主張は次の通りです。</p><ul class="blist"><li>製品開発や提携の進め方などは、実は会社間で似通っている（ベストプラクティスに近い）</li><li>能力そのものより、それを誰より早く上手く使うことが差になる</li><li>変化が極端に速い市場では、作り込んだ手順より単純な原則で即興するほうが機能する</li></ul><p>第三に、ウィンター（2003年）は、能力を作り変える仕組みの維持にはコストがかかると指摘しました。場当たりの問題解決で十分な場合もあるということです。</p><p>これらを受け、ティース自身が2007年に枠組みを「変化を察知する・機会をつかむ・組織を作り変える」の三つに組み直しました。そのうえで、経営者の判断の役割を前面に出しています。</p><p>なお原論文が念頭に置いたのは、技術変化の速い産業です。変化の遅い業界にそのまま当てはまるかは、論文では検証されていません。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=Dynamic%20Capabilities%20and%20Strategic%20Management" target="_blank" rel="noopener">Strategic Management Journalを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
