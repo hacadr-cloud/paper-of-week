@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-11-21</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>組織の形は効率でなく「正しく見えること」で決まる</h1>
+  <p class="meta">John W. Meyer, Brian Rowan / 1977 / 組織
+    <br>Institutionalized Organizations: Formal Structure as Myth and Ceremony</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-11-21.html" data-title="組織の形は効率でなく「正しく見えること」で決まる" data-kind="paper" data-date="2026-11-21" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">組織は効率より正当性のために形を整え、その形を中身から切り離す</div>
+  <div class="hook"><p>1970年代までの組織論には、はっきりした通説があった。部署や規則は、仕事を効率よく回すために作られる、という考え方だ。</p><p>マイヤーとローワンはこれを覆した。組織の形の多くは、社会が「まともな組織ならこうあるべきだ」と信じている型を写したものだ、と論じたのである。</p><p>形と中身がずれていても、組織は潰れない。むしろ正しく見えることで信用と資金を得て、生き延びる。</p><p>資格や認証、形だけの規程、ランキングへの対応など、今も身近にある現象をこの理屈で説明できる。後に「新制度派」と呼ばれる研究の流れの出発点になったことも、引用され続ける理由だ。</p></div>
+
+  <h2>問い</h2>
+  <p>この論文の問いは「実際の仕事とかみ合わない部署や規則を、組織はなぜ持ち続けるのか」である。</p><p>当時の理論では、組織の構造は仕事を調整し管理するための道具とされていた。それなら、使われない手順書や現場が無視する規則は無駄であり、競争の中で消えていくはずだ。</p><p>ところが学校や病院や役所では、形式と実際の仕事が離れたまま、組織は安定して続いている。効率では説明できない構造が、なぜ広がり、なぜ消えないのか。当時の枠組みにはこれを説明する理屈がなく、そこにこの問いの難しさがあった。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>本論文は理論を組み立てた論文であり、新しくデータを集めて検証したものではない。検証すべき命題と仮説を示す形で書かれている。</p><p>出発点の前提は二つある。</p><ul class="blist"><li>近代社会には「この仕事にはこの部署・資格・手順が必要だ」という、合理的に見える決まり事が大量にある</li><li>それらの多くは、本当に効率的かどうか確かめられないまま、法律や専門職や世論によって当然とされている</li></ul><p>著者はこれを「合理化された神話」と呼ぶ。神話といっても嘘という意味ではない。誰も確かめないまま信じられている、という意味だ。</p><p>論理は次の順に進む。</p><ul class="blist"><li>組織はこの神話を自分の構造に取り込む</li><li>取り込むと周囲から正当と認められ、資源と存続の見込みが増す</li><li>しかし神話どうしは矛盾し、効率ともぶつかる</li><li>そこで組織は、表の構造と実際の仕事を切り離す</li><li>切り離しは、互いを信頼して深く点検しない慣行で保たれる</li></ul><p>この流れが番号付きの命題として順に述べられる。後半では、どんな組織でこの傾向が強く出るかについての仮説も示される。</p><p>証拠は主に例示である。教員免許や教科の区分は整っているのに授業の中身はほとんど点検されない学校のほか、病院や行政機関が挙がる。著者らが別に進めていた学校組織の研究も背景にあるが、本論文の中で統計的な検証はしていない。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">社会に広まった「正しい型」が、組織の部署や規則を生む</div><div class="dt"><p>近代社会では、仕事の分野ごとに「あるべき役職・資格・手順」の決まり事ができていく。組織はそれを取り込んで形を作り、大きくなっていく。</p><p>著者は、こうした決まり事が増える経路として次の三つを挙げる。</p><ul class="blist"><li>組織どうしの取引や関係が複雑になる</li><li>国家や法律、専門職団体など、社会の側の組織化が進む</li><li>有力な組織のやり方が、周囲の標準になっていく</li></ul><p>社会の近代化が進むほど、この型が及ぶ分野は広がり、一つの分野の中での型も細かくなる、と述べている。</p></div></div><div class="find"><div class="pt">正しい型を取り込んだ組織は、信用と資源を得て生き残りやすい</div><div class="dt"><p>型どおりの部署や資格を備えた組織は、中身が見えなくても「ちゃんとした組織」と認められる。この「正当だと認められること」が、資金や顧客や人材を引き寄せる。</p><p>型を取り込むと、次のような効果がある。</p><ul class="blist"><li>資格や権威ある専門家の起用など、外部の評価基準を自分の価値の証明に使える</li><li>失敗しても「やるべきことはやっていた」と言え、責任を問われにくい</li><li>周囲の制度と形がそろい、取引先や監督機関との関係が安定する</li></ul><p>そのため組織の存続は、効率とは別の理由で決まることがある。これが通説との最大の違いだ。</p></div></div><div class="find"><div class="pt">組織は、表の構造と実際の仕事を切り離す</div><div class="dt"><p>型を取り込むと、二つの問題が起きる。型どおりの手順が現場の効率とぶつかること、そして別々の筋から来た型どうしが矛盾することだ。</p><p>著者は、切り離し以外の対応も検討し、どれも長くは続かないとする。</p><ul class="blist"><li>型を拒む：正当性を失う</li><li>型を厳格に守る：仕事が回らなくなる</li><li>ずれを公然と認める：信用が崩れる</li><li>改革を約束する：一時しのぎにしかならない</li></ul><p>そこで組織は、目標をあいまいにする、中身を専門職に任せる、調整を非公式なやり取りで済ませる、といった形で表と中身を切り離す。</p></div></div><div class="find"><div class="pt">切り離しは「信頼と善意の論理」で保たれる</div><div class="dt"><p>表と中身が離れた組織は、全員が「うまくいっている」と互いに信じる形をとることで保たれる。著者はこれを「信頼と善意の論理」と呼ぶ。</p><p>具体的には次のような振る舞いだ。</p><ul class="blist"><li>上司は、部下や専門職の仕事に深く立ち入らない</li><li>気づいた食い違いを、あえて指摘しない</li><li>外部に対しても、満足と自信を示し続ける</li></ul><p>著者はこれを単なるごまかしとは見ていない。表の構造の意味を保ちつつ、現場が裁量で仕事を回す余地を確保する働きがある、というのが著者の見方だ。</p></div></div><div class="find"><div class="pt">型に頼る組織ほど、点検と評価を避ける</div><div class="dt"><p>型に頼る組織ほど、内部の管理者による点検も、外部からの評価も最小限にしようとする。細かく測れば、表の構造と実際の仕事のずれが見えてしまうからだ。</p><p>評価をする場合も、中身より形式で済ませやすい。学校であれば、学習の成果よりも、免許を持つ教員がいるか、決められた教科があるかで判断される。</p><p>この傾向が強いのは、成果を測りにくい組織である。製品の出来が数字で見えるような組織では効率の圧力が強く、切り離しの余地は小さい。著者はこの二種類を対比している。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>理屈の出発点は、多くの仕事では成果の良し悪しを誰も確かめられない、という点にある。教育や医療や行政の質は、短い期間の数字では測りにくい。</p><p>中身を測れないとき、外部の人は形で判断するしかない。</p><ul class="blist"><li>資格を持った人がいるか</li><li>決められた部署や手順があるか</li><li>世間で正しいとされるやり方に従っているか</li></ul><p>この判断基準は社会全体で共有されている。だから型に合わせた組織は、説明しなくても受け入れられる。逆に型から外れた組織は、成果を上げていても疑われやすい。</p><p>ただし、型は個々の現場の事情に合わせて作られたものではない。厳密に仕事へ当てはめれば効率が落ち、型どうしの矛盾も表に出る。それはかえって正当性を傷つける。</p><p>そこで組織は二重の構造をとる。外には型どおりの構造を見せて正当性を確保し、内側では現場の判断で仕事を回す。両者をつなぎとめるのが、互いに深く点検しないという信頼の慣行だ。</p><p>この理屈では、切り離しは怠慢ではなく合理的な適応になる。正当性と効率という両立しにくい二つの要求を同時に満たすための工夫だ、というのが著者の論理の核心である。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>まず、本論文は理論を示したもので、命題はこの論文の中では検証されていない。「正当と認められること」は測りにくく、実証は後続の研究に委ねられた。</p><p>後年の主な批判、修正、裏づけは次のとおり。</p><ul class="blist"><li>効率が問われる環境と正しさが問われる環境の二分法は単純すぎるとされ、どの組織も両方の圧力を受けるという見方に修正された</li><li>組織を型に従うだけの存在として描き、主体的な選択や抵抗を軽く見ているとの批判を受けた（ディマジオ、オリバーら）</li><li>新しい制度を早く採用した組織は効率のため、遅れて採用した組織は正当性のため、という時間差が示された（トルバートとザッカー）</li><li>企業が株主向けの制度を発表だけして実行しない例が見つかり、企業でも切り離しが起きていることが裏づけられた（ウェストファルとザジャック）</li><li>評価や説明責任が強まると切り離しは保てず、型が現場に押し戻されて混乱が起きることが示された（ハレットの学校研究）</li><li>形式を実際に実行しても、本来の目的にはつながらないという別のずれも指摘された（ブロムリーとパウエル）</li></ul><p>また、例示の中心は米国の学校や公共機関だった。成果が見えやすい業種や、他国の制度の中にそのまま当てはまるとは限らない。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=Institutionalized%20Organizations%3A%20Formal%20Structure%20as%20Myth%20and%20Ceremony" target="_blank" rel="noopener">American Journal of Sociologyを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
