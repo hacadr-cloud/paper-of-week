@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-11-26</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>チームで作ると貢献が見えなくなる——だから「見張る人」が会社をつくる</h1>
+  <p class="meta">Armen A. Alchian, Harold Demsetz / 1972 / 企業理論
+    <br>Production, Information Costs, and Economic Organization</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-11-26.html" data-title="チームで作ると貢献が見えなくなる——だから「見張る人」が会社をつくる" data-kind="paper" data-date="2026-11-26" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">会社とは、共同作業の手抜きを防ぐため、残りを取る見張り役を中心に結んだ契約の束</div>
+  <div class="hook"><p>当時の常識では、会社は「命令で動く組織」で、市場は「価格で動く取引」だった。会社と市場は根本的に別物だと考えられていた。</p><p>この論文はそれを否定した。雇い主が社員に指示できる力は、客が八百屋に「今日はツナ缶をくれ」と言う力と大差ない、と言い切った。</p><p>代わりに出した答えはこうだ。会社とは、共同作業で個々の貢献が測りにくい問題を解くための仕組みである。この「測りにくさ」という切り口は、のちの成果報酬・株主と経営者の関係・ガバナンス論の出発点になった。だから今も引用され続けている。</p></div>
+
+  <h2>問い</h2>
+  <p>問いは単純だ。なぜ人は、市場で毎回取引する代わりに「会社」という形で集まって働くのか。そして、なぜその会社には利益を受け取る「所有者」がいて、その人が人を雇ったり辞めさせたりできるのか。</p><p>これが難しいのは、命令や権限で説明すると話が循環するからだ。「会社には権限があるから会社だ」では何も説明していない。</p><p>著者たちは、権限という言葉を使わずに会社の形を説明しようとした。手がかりにしたのは、生産のやり方と、成果を測るためのコストである。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>**これは概念論文で、データは取っていない。** 統計の分析も調査もない。前提を置き、論理を積み上げて結論を出す理論的な論文である。</p><p>前提は次の3つ。</p><ul class="blist"><li>人は自分の得になるように動く。手を抜いても気づかれなければ手を抜く</li><li>複数人で一緒に作ると、成果の合計は見えても、誰がどれだけ貢献したかは見えにくい</li><li>誰がどれだけ働いたかを調べるにはコストがかかる</li></ul><p>証拠としては、身近なたとえと実在の組織形態を使っている。代表例は、2人で重い荷物をトラックに積み込む場面だ。積めた量は分かるが、どちらがどれだけ力を出したかは分からない。</p><p>そのうえで、いろいろな組織の形を同じ理屈で説明できるかを確かめている。扱った例は次のとおり。</p><ul class="blist"><li>弁護士や医師などの共同経営（パートナーシップ）</li><li>株式会社</li><li>労働者が経営する社会主義型の企業</li><li>非営利団体、相互会社、投資信託</li></ul><p>つまり「この理屈なら、現実の組織の違いが説明できる」と示すのが論証の形で、実証ではない。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">チームで作ると成果が増えるが、個人の貢献が見えなくなる</div><div class="dt"><p>一人ひとりの成果を足すより、一緒に作ったほうが大きくなることがある。著者たちはこれを「チーム生産」と呼んだ。</p><p>ただし代償がある。完成品からは、誰がどれだけ働いたかが分からない。荷物の積み込みの例でいえば、積んだ量は数えられても、片方が楽をしたかどうかは分からない。</p><p>この「協力で得られる上乗せ」が、個人の貢献を測るコストを上回るとき、人はチームを組む。会社が存在する理由は、ここにある。</p></div></div><div class="find"><div class="pt">貢献が見えないと、全員が少しずつ手を抜く</div><div class="dt"><p>成果を人数で分ける場合を考える。自分が手を抜いたときの損は、全員で薄く負担することになる。一方、楽をした得はまるごと自分のものだ。</p><p>だから各人には手を抜く誘いがある。全員がそう考えると、チーム全体の成果は落ちる。</p><p>悪意は要らない。仕組みのせいでこうなる、というのが要点だ。そして手抜きをやめさせるには、誰かが働きぶりを見る必要がある。</p></div></div><div class="find"><div class="pt">見張る人を置けば解決する。だが見張る人は誰が見張るのか</div><div class="dt"><p>解決策は、働きぶりを観察し、報酬を決める専門の人を置くことだ。見張る人は、成果だけでなく働き方そのものを見る。誰が何をしているかを見て、配置や報酬を変える。</p><p>しかし新しい問題が出る。見張る人自身が手を抜いたらどうするのか。見張る人を見張る人を置けば、話が無限に続く。</p><p>著者たちの答えは、見張る人に「残り」を取らせることだ。全員に約束どおり払った残りが、見張る人の取り分になる。これなら、見張りを怠ると自分の取り分が減る。だから見張る人は自分で自分を律する。</p></div></div><div class="find"><div class="pt">「所有者」とは、5つの権利をまとめて持つ人のこと</div><div class="dt"><p>著者たちは、典型的な会社の所有者が持つ権利を次の5つにまとめた。</p><ul class="blist"><li>払うべきものを払った後の残りを受け取る権利</li><li>働く人の行動を観察する権利</li><li>すべての契約の中心に立つ権利（全員がこの人と個別に契約する）</li><li>メンバーを入れ替える権利（雇う・辞めさせる）</li><li>これらの権利をまとめて他人に売る権利</li></ul><p>この束を持つ人が雇い主であり、これが「会社」の正体だ、というのが論文の定義である。</p></div></div><div class="find"><div class="pt">監視の難しさが違えば、組織の形も変わる</div><div class="dt"><p>同じ理屈で、組織の形の違いが説明できる。</p><p>弁護士や医師のように仕事の中身が専門的だと、外から働きぶりを見るのは難しい。だから一人の所有者が見張るのではなく、仲間内で利益を分ける共同経営が多くなる。</p><p>株式会社では、株主は日々の見張りをしない。主に資金を出す役割で、経営に不満なら株を売る。経営陣の入れ替えは、会社の買収などを通じても起きる。</p><p>また、会社は社員の能力について内部で情報を貯める場でもある。外の市場より社員の得意不得意をよく知っているので、配置をうまく決められる。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>理屈の芯は、「測れないものには、正しく払えない」という一点にある。</p><p>市場では、買い手は品物を見て値段を払う。品物の良し悪しが分かるので、手抜きはすぐ値段に表れる。ところがチームの仕事では、分かるのは全体の結果だけだ。個人ごとの「品物」が見えないので、報酬と貢献がずれる。ずれれば手抜きが得になる。</p><p>ここで見張る人の出番になる。ただし見張る人にも、ちゃんと見張る理由が必要だ。給料を固定で払うと、見張りを怠っても損をしない。</p><p>そこで報酬を「残り」にする。具体的には次の順で考える。</p><ul class="blist"><li>メンバーにはあらかじめ決めた額を払う</li><li>全体の成果から、その支払いを引く</li><li>残った分がまるごと見張る人のものになる</li></ul><p>こうすると、手抜きを見逃すほど成果が減り、見張る人の取り分が減る。見張る人を外から見張らなくても、自分で真剣になる。</p><p>さらに、見張る人が働きぶりに応じてメンバーを入れ替えられないと、見張っても意味がない。だから雇う・辞めさせる権利も同じ人に集める。この権利の束を売れるようにしておけば、もっと上手に見張れる人に経営が移っていく。</p><p>著者たちの見方では、雇い主の「命令」は特別な力ではない。雇い主が社員を辞めさせるのは、客が別の店に乗り換えるのと同じで、契約をやめるだけだ。会社は、雇い主を中心に契約がつながった、一種の私的な市場だというわけだ。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>まず、これは理論であって検証済みの事実ではない。荷物の積み込みのような単純な共同作業は説明しやすいが、現実の会社がこの理屈どおりにできたかは示していない。</p><p>後年の主な批判と修正は次のとおり。</p><ul class="blist"><li>権限の否定は言い過ぎ**：雇い主の指示は客の注文とは違う、という批判は強い。雇用は細かく決めきれない契約で、その隙間を指示で埋める点に意味がある、という見方は今も根強い</li><li>監視より「残りを取る人」の役割**：ホルムストロム（1982年）は、見張りがなくても、チームの外に残りを受け取る人がいれば手抜きの問題を和らげられると数理で示した。見張りそのものが本質かは疑問視された</li><li>測れるものだけ払う危うさ**：仕事が複数あると、測りやすい仕事に報酬を付けた結果、測りにくい仕事がおろそかになる。この問題は後の研究で詰められた</li><li>見落とした要因**：ウィリアムソンらは、相手先専用の設備や技能による「足元を見られる」問題を、会社の存在理由として重視した。のちに、機械や設備の所有権を中心にした理論も出た</li><li>知識の視点**：会社を、知識を生んで共有する場として見る立場からは、手抜き対策に寄りすぎていると批判された</li></ul><p>とはいえ、ジェンセンとメックリング（1976年）の「会社は契約の束」という見方はこの論文を直接受け継いでいる。批判されながらも、その後の議論の土台であり続けている。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=Production%2C%20Information%20Costs%2C%20and%20Economic%20Organization" target="_blank" rel="noopener">American Economic Reviewを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
