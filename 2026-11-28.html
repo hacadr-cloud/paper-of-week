@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-11-28</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>優良企業は顧客の声を聞き続けるから新技術に負ける</h1>
+  <p class="meta">Joseph L. Bower, Clayton M. Christensen / 1995 / イノベーション
+    <br>Disruptive Technologies: Catching the Wave</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-11-28.html" data-title="優良企業は顧客の声を聞き続けるから新技術に負ける" data-kind="paper" data-date="2026-11-28" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">顧客と利益に忠実な仕組みこそが、安く小さい新技術を退けさせる</div>
+  <div class="hook"><p>大企業が負けるのは、油断したか、官僚的になったか、技術力が足りなかったからだ。この論文が出るまでは、そう考えるのが普通でした。</p><p>著者たちは逆のことを言いました。顧客の声をよく聞き、利益の大きい事業に資源を集める。そういう「正しい経営」をしているからこそ負ける場合がある、というのです。</p><p>「破壊的技術」という言葉は、この論文で初めて世に出ました。数十年たった今も引用されるのは、失敗の原因を個人の無能ではなく、組織の仕組みそのものに見つけたからです。</p></div>
+
+  <h2>問い</h2>
+  <p>業界のトップ企業は、資金も技術者も顧客基盤も持っています。それなのに、技術や市場が変わる局面では、なぜ新参者にあっさり首位を奪われるのか。これが論文の問いです。</p><p>この問いが難しいのは、負けた企業の多くが新技術を知らなかったわけではないからです。自社で試作品を作っていた例さえあります。</p><p>知っていて、作れて、お金もある。それでも手を出さなかった。この判断の理由を説明しなければなりません。「経営者が愚かだった」という説明では、優秀な企業が何度も同じ負け方をすることを説明できないのです。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>この論文は、新しいデータを集めて統計で検証した実証論文ではありません。ハーバード・ビジネス・レビューに載った、経営者向けの論考です。</p><p>土台には二つの研究があります。</p><ul class="blist"><li>クリステンセンが博士論文で行った、ハードディスク業界の長期的な研究</li><li>バウアーが1970年代から続けてきた、大企業の中で投資先がどう決まるかの研究</li></ul><p>中心になる事例はハードディスク業界です。ディスクの直径は14インチ、8インチ、5.25インチ、3.5インチと小さくなっていきました。そのたびに、それまでの主要メーカーの多くが次の世代で首位を失った、という経過をたどっています。</p><p>冒頭では、ほかの業界の例も並べています。</p><ul class="blist"><li>グッドイヤーとファイアストンは、ラジアルタイヤへの参入が遅れた</li><li>ゼロックスは、小型コピー機の市場をキヤノンに作られた</li><li>大型掘削機のメーカーは、油圧式の掘削機で後れを取った</li><li>シアーズはウォルマートに道を譲った</li></ul><p>これらは主張を例で示すためのもので、体系的に選んだ標本ではありません。</p><p>論理の組み立ては次の通りです。まず技術を「持続的」と「破壊的」の2種類に分けます。次に、顧客が求める性能の伸びと、技術が出せる性能の伸びを比べます。そのうえで、社内の投資判断の仕組みがなぜ破壊的技術を退けるのかを説明します。最後に、経営者が取るべき手順を示しています。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">技術には「持続的」と「破壊的」の2種類がある</div><div class="dt"><p>持続的技術とは、今の主要顧客が大事にしている性能を伸ばす技術です。ディスクなら容量や速度にあたります。どれほど高度で難しい技術でも、この種類なら既存の大手は強く、たいてい先頭に立ちます。</p><p>破壊的技術は違います。登場した時点では、主要顧客が重視する性能でむしろ劣ります。その代わり、小さい、安い、扱いやすいといった別の長所を持っています。</p><p>分かれ目は技術の難しさではありません。誰にとって価値があるかです。</p></div></div><div class="find"><div class="pt">破壊的技術は、まず主流から外れた小さな市場で育つ</div><div class="dt"><p>8インチのディスクは、大型コンピューターのメーカーから見ると容量不足でした。ところが当時生まれつつあった小型のコンピューター(ミニコン)のメーカーには、ちょうどよい大きさでした。3.5インチもデスクトップ機には物足りませんでしたが、持ち運べるパソコンという新しい用途に合いました。</p><p>最初の市場は小さく、利益率も低く、先が読めません。だから既存企業の目には「取るに足らない市場」に映ります。</p></div></div><div class="find"><div class="pt">技術の進歩は、顧客が求める水準より速い</div><div class="dt"><p>顧客が必要とする性能は、毎年少しずつしか上がりません。一方、技術が出せる性能はそれより速く伸びます。</p><p>そのため、初めは主流市場の要求に届かなかった破壊的技術も、数年たつと届くようになります。届いた時点で、小型・低価格という長所を持ったまま主流市場に入ってきます。</p><p>そのころ既存企業は、さらに上の高性能・高価格帯へ逃げています。気づいたときには、新しい製品の作り方でも売り方でも新参者が先を行っています。</p></div></div><div class="find"><div class="pt">負けた企業は新技術を「知らなかった」のではなく「選ばなかった」</div><div class="dt"><p>論文が挙げる例にシーゲイトがあります。シーゲイトは3.5インチの試作品を早い段階で作っていました。しかし主要顧客に見せたところ、容量が足りないという反応でした。社内の見通しでも、利益が小さく見えました。そこで開発は後回しにされます。</p><p>その後、3.5インチの市場を取ったのは、シーゲイトを辞めた人たちが作ったコナー・ペリフェラルズでした。技術力の差ではなく、資源の配り方の差で勝負がついたのです。</p></div></div><div class="find"><div class="pt">対処法は、主流から切り離した独立組織に任せること</div><div class="dt"><p>著者たちは次の手順を勧めています。</p><ul class="blist"><li>その技術が持続的か破壊的かを見極める</li><li>主要顧客ではなく、技術の伸び方から戦略上の重みを判断する</li><li>最初に受け入れてくれる市場を、実際に試しながら探す</li><li>事業を、本体から独立した小さな組織に任せる</li><li>その組織を本体に戻さず、独立したまま保つ</li></ul><p>小さな組織なら、小さな売上や小さな成功でも喜べます。本体の利益基準で裁かれることもありません。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>中心にあるのは、企業の中で「何にお金と人を回すか」が決まる仕組みです。</p><p>大企業では、新しい企画は現場から上がってきます。上司はそれを、顧客の要望があるか、市場は大きいか、利益率はどうか、で選別します。これは合理的なやり方で、普段はうまく働きます。</p><p>破壊的技術の企画は、この選別をすべて通りません。</p><ul class="blist"><li>主要顧客は「要らない」と言う</li><li>市場は小さく、規模が見積もれない</li><li>価格が安いので利益率が低い</li></ul><p>しかも、比べられる相手は既存顧客向けの高性能品の企画です。こちらは顧客が欲しいと言っており、数字の根拠もそろっています。どちらを選ぶかと聞かれれば、誰でも後者を選びます。</p><p>現場の人も、この空気を分かっています。通らない企画を出せば自分の評価に響くので、そもそも企画を出さなくなります。</p><p>つまり、負けは誰か一人の判断ミスで起きるのではありません。顧客の声を聞き、利益を追うという、会社が成功してきた理由そのものが、破壊的技術を自動的にはじき出すのです。</p><p>だから著者たちは、社内での説得や意識改革では足りないと考えました。評価の物差しが違う独立した組織を作るしかない、という結論はここから出てきます。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>この論文は少数の事例を元にした論考で、統計による検証はしていません。中心のディスク業界の事例も、変化が非常に速いという特殊な条件の業界です。</p><p>後年、次のような批判が出ました。</p><ul class="blist"><li>「破壊的」かどうかを事前に見分ける基準があいまいで、結果を見てから当てはめているだけではないか</li><li>都合のよい事例が選ばれていて、既存企業が後から追いついて生き残った例が軽く扱われている(歴史家ジル・レポールが2014年に強く批判した)</li><li>他の研究者が理論の条件を事例に一つずつ当てはめたところ、条件をすべて満たす例は少なかった</li></ul><p>クリステンセン自身も、考えを修正していきました。のちに対象を技術から事業の仕組みに広げ、言葉も「破壊的イノベーション」に改めています。さらに「下位市場から入る型」と「新しい市場を作る型」を分けました。2015年には、高級な代替品として始まったウーバーは本来の意味での破壊ではない、と述べ、言葉の乱用に注意を促しています。</p><p>また、既存企業が負ける理由はこれ一つではありません。製品の部品の組み合わせ方が変わったときに既存企業がつまずく、という別の説明もあります。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=Disruptive%20Technologies%3A%20Catching%20the%20Wave" target="_blank" rel="noopener">Harvard Business Reviewを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
