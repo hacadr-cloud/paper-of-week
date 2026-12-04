@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-12-05</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>同業他社が似てくるのは、効率より「まっとうに見える」ためだ</h1>
+  <p class="meta">Paul J. DiMaggio, Walter W. Powell / 1983 / 組織
+    <br>The Iron Cage Revisited: Institutional Isomorphism and Collective Rationality</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-12-05.html" data-title="同業他社が似てくるのは、効率より「まっとうに見える」ためだ" data-kind="paper" data-date="2026-12-05" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">業界が似てくるのは、合理的な各社が正当性を求めて互いに寄っていくからだ</div>
+  <div class="hook"><p>当時の通説では、組織が似た形に落ち着くのは競争の結果だった。効率の良いやり方が生き残り、劣ったやり方は消えていく、という考え方である。</p><p>この論文は、それだけでは説明がつかないと指摘した。効率が上がるという証拠がなくても、組織は取引先や役所、専門家から見て「まともに見える」形へ寄っていく。</p><p>数十年たった今も引用され続けているのは、流行の経営手法や業界の横並びを説明できるからだ。一社ずつ見れば合理的な判断が積み重なって、業界全体が同じ形にまとまっていく。この現象を正面から扱う枠組みは、ほかにあまりない。</p></div>
+
+  <h2>問い</h2>
+  <p>同じ分野の組織は、なぜ形も中身も驚くほど似てくるのか。できたばかりの業界にはいろいろなやり方があるのに、業界が成熟すると同じ方向へまとまっていく。</p><p>この問いが難しいのは、似てくる理由が「それが最善だから」とは限らないからだ。効率で説明できるなら話は単純だ。ところが実際には、効果のはっきりしない仕組みまで広がっていく。</p><p>経営者は一人ひとり、自分なりに合理的な判断をしている。それなのに、業界全体では選択肢が狭まっていく。このずれをどう説明するかが、論文の問いだった。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>これはデータを集めて検証した研究ではない。既存の研究と事例をもとに理屈を組み立てた、理論的な論文である。</p><p>出発点は社会学者マックス・ウェーバーの議論だ。ウェーバーは、官僚的な組織が広がるのは市場や国家どうしの競争の中でそれが最も効率的だからだと考えた。そしてその窮屈さを「鉄の檻」と呼んだ。</p><p>著者たちは、組織を同じ形へ押しやる力の出どころが、今は別の場所に移ったと主張する。論文は次の順に組み立てられている。</p><ul class="blist"><li>分析の単位を、個々の会社ではなく、互いを意識し合う組織の集まり（以下「業界の場」）に置く</li><li>似てくる力を「競争による似通い」と「制度による似通い」に分ける</li><li>後者を、強制・模倣・規範という3つの経路に分ける</li><li>どんな条件で似通いが強まるかを、12の仮説として示す</li></ul><p>証拠として使われているのは、既存研究に出てくる事例である。行政の規制への対応、明治期の日本が西洋の制度を手本にしたこと、米国企業が日本式の品質管理を取り入れた動きなどだ。</p><p>12の仮説は論文の中では検証されておらず、後の研究に任されている。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">分析の単位は個々の会社ではなく「業界の場」</div><div class="dt"><p>著者が見るのは、互いを意識し合う組織の集まりである。同業者だけでなく、主な仕入先、顧客、規制する役所なども含まれる。</p><p>この集まりが一つのまとまりとして固まっていく過程には、次の特徴があるとされる。</p><ul class="blist"><li>組織どうしのやり取りが増える</li><li>業界の中に、支配や連携の構造がはっきり現れる</li><li>各組織が扱わなければならない情報が増える</li><li>「同じ事業に関わっている」という意識が共有される</li></ul><p>いったん業界の場が固まると、新しく参入した組織も含めて、同じ方向へ引き寄せられていく。</p></div></div><div class="find"><div class="pt">強制による似通い：依存している相手の圧力で同じ形になる</div><div class="dt"><p>頼っている相手や社会からの圧力で、同じ形を取らされる経路である。正式な要求も、暗黙の期待も含まれる。</p><p>論文が挙げる例は次のとおり。</p><ul class="blist"><li>環境規制に合わせて、同じような汚染対策設備を入れる</li><li>税法に合わせて会計の仕組みを整え、会計担当者を雇う</li><li>親会社が子会社に、同じ報告書式や予算の周期を求める</li></ul><p>強制は露骨な命令とは限らない。補助金や契約の条件、取引先の期待も含まれる。著者は、こうした変化が形だけのものであっても、組織に影響が出ないわけではないと述べている。</p></div></div><div class="find"><div class="pt">模倣による似通い：先が読めないとき、成功していそうな他社を真似る</div><div class="dt"><p>先が見通せないときに、うまくいっていそうな他社を手本にする経路である。技術がよく分からない、目標があいまい、環境が不安定、といった状況で起きやすい。</p><p>真似は意図的に行われるとは限らない。</p><ul class="blist"><li>転職者が、前の職場のやり方を持ち込む</li><li>コンサルタントや業界団体が、同じ型を各社に広める</li><li>明治期の日本は、西洋の制度を手本にして近代的な組織をつくった</li><li>当時の米国企業は、日本式の品質管理の手法を取り入れた</li></ul><p>手本にされるのは、正当で成功していると見られている組織だ。著者は、ある仕組みが広く普及しているのは効率の証拠があるからというより、真似があらゆる場所で起きるからだ、と述べている。</p></div></div><div class="find"><div class="pt">規範による似通い：同じ教育と職業団体が同じ常識を広める</div><div class="dt"><p>専門職としての訓練や職業団体を通じて、同じ考え方が広がる経路である。管理職や専門職が同じ教育を受けて同じ常識を持つと、組織も似てくる。</p><p>著者が挙げる要素は2つある。</p><ul class="blist"><li>大学などの正規の教育が、その職業の知識の土台と権威をつくる</li><li>職業団体や業界団体が、組織の垣根を越えて人と考え方を行き来させる</li></ul><p>人を選ぶ段階でもふるい分けが働く。同業他社からの採用、限られた学校からの幹部候補の採用、似たような昇進の仕組みなどだ。その結果、どの組織の中枢にも似た経歴の人が座り、似たやり方で問題を捉えるようになる。</p></div></div><div class="find"><div class="pt">似通いが強まる条件を12の仮説にまとめた</div><div class="dt"><p>論文は、どんな条件で似通いが強まるかを、組織ごとの条件と業界全体の条件に分けて計12の仮説にまとめた。主なものは次のとおり。</p><ul class="blist"><li>特定の相手に資源を頼るほど、その相手に似てくる</li><li>資金などの出どころが一つに集中しているほど、業界全体が似てくる</li><li>手段と結果の関係があいまいなほど、成功している組織を真似る</li><li>目標があいまいなほど、真似が増える</li><li>学歴や資格で人を選ぶほど、似通いが進む</li><li>業界団体や職業団体への参加が多いほど、似てくる</li><li>国や行政との取引が多い業界ほど、似通いが強い</li><li>手本にできる別のやり方が目に見えて少ない業界ほど、似通いが速く進む</li></ul><p>これらは検証済みの結論ではない。後の研究に向けて示された予測である。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>組織が効率と関係なく似てくる理由について、著者の理屈の中心は「正当性」にある。組織が求めているのは効率だけではない。周りから「まっとうな組織だ」と認められることも求めている。</p><p>似ていることには、それだけで見返りがある。</p><ul class="blist"><li>取引先や役所とのやり取りが楽になる</li><li>経歴を気にする人材を集めやすい</li><li>立派で信頼できる組織だと受け取られる</li><li>補助金や契約の審査で決められた区分に当てはまりやすい</li></ul><p>先が見えないことも、真似を後押しする。何が正解か分からないときは、自分で答えを探すより評判の良い他社に倣うほうが手っ取り早い。</p><p>こうした判断は、一社ずつ見ればどれも合理的だ。ところが、みんなが同じように動くと業界全体の選択肢が狭まり、新しいやり方を試す余地が減っていく。題名にある「集合的な合理性」は、この構図を指している。</p><p>著者は、組織を官僚的な形へ押し進める主役が、市場競争から国と専門職に移ったと見ている。国は規制や補助金を通じて、専門家は教育や団体を通じて、業界の型をつくっていく。</p><p>つまり、ウェーバーの言う「鉄の檻」は今も存在する。ただしそれをつくっているのは効率の追求ではない。合理的に振る舞おうとする組織自身だ、というのが論文の結論である。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>これは理論的な論文で、12の仮説は論文の中では検証されていない。3つの経路は現実には絡み合っているので、どれが働いたのかをデータで見分けるのは難しい。</p><p>後年の主な批判と修正は次のとおり。</p><ul class="blist"><li>組織を受け身に描きすぎている。組織は圧力に対して、従う・妥協する・かわす・抵抗するといった対応を選べる（オリバー、1991年）</li><li>変化を起こす担い手が描かれていない。ディマジオ本人も1988年に、制度をつくり変える主体の役割を論じ直した</li><li>後続研究は模倣の経路ばかりを扱い、強制と規範の経路が軽く扱われてきた（ミズルチとファイン、1999年）</li><li>似ることと違うことのバランスを論じる研究も出た。似すぎず違いすぎない位置が業績につながるという議論である（ディープハウス、1999年）</li></ul><p>早く取り入れた組織は効率のため、遅れて取り入れた組織は正当性のため、という違いを示す研究もある。トルバートとザッカーによる公務員制度改革の研究がその一例だ。効率と正当性は二者択一ではない、という理解に修正されてきた。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=The%20Iron%20Cage%20Revisited%3A%20Institutional%20Isomorphism%20and%20Collective%20Rationality" target="_blank" rel="noopener">American Sociological Reviewを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
