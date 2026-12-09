@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-12-10</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>契約に書ききれないから「持つこと」に意味がある：所有の損得</h1>
+  <p class="meta">Sanford J. Grossman, Oliver D. Hart / 1986 / 企業理論
+    <br>The Costs and Benefits of Ownership</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-12-10.html" data-title="契約に書ききれないから「持つこと」に意味がある：所有の損得" data-kind="paper" data-date="2026-12-10" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">書ききれない契約の穴を埋めるのが所有で、持つ側の意欲と引き換えに持たない側の意欲が下がる</div>
+  <div class="hook"><p>この論文が出る前は、取引の一部を社内に取り込むと良いことが多いと考えられていました。取引相手に足元を見られる心配が減るからです。では、なぜ世の中はすべてが1社にまとまらないのか。この問いには、はっきりした答えがありませんでした。</p><p>この論文は「所有」を、契約に書かれていないことを決める権利だと定義し直しました。そのうえで、取り込むことの得と損を同じ1本の理屈で説明しました。のちの「所有権アプローチ」の出発点になり、ハートの2016年ノーベル経済学賞の中心業績のひとつにも数えられています。</p></div>
+
+  <h2>問い</h2>
+  <p>問いは「ある資産を誰が持つべきか。どんなときに会社同士は一つにまとまるべきで、どんなときに別々でいるべきか」です。</p><p>これが難しいのは、契約さえ完璧に書けるなら、持ち主が誰でも結果は変わらないからです。必要なことを全部取り決めておけば済むので、「持つこと」自体に意味が生まれません。</p><p>つまり所有の意味を説明するには、まず「なぜ契約では足りないのか」を説明しなければなりません。そのうえで、取り込みすぎると何がまずいのかという損の側も、同じ理屈から出す必要がありました。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>これは**数式モデルを使った理論論文**です。企業のデータを集めて統計で確かめた研究ではありません。</p><p>モデルの前提は次のとおりです。</p><ul class="blist"><li>取引する2社があり、それぞれ経営者が資産を使って事業をしている</li><li>取引の前に、各経営者は相手との取引でこそ価値が出る努力や投資をする（例：相手先専用の準備）</li><li>この投資の中身は外から確かめにくく、契約に書けない</li><li>取引後に何をするかも、事前には細かく書ききれない。状況が分かった時点なら話し合いで決められる</li><li>事後の話し合いはうまくまとまり、取引で生まれた余りは決まった割合で分ける</li></ul><p>この仕組みのもとで、所有の形を3通り比べます。</p><ul class="blist"><li>別々のまま</li><li>A社がB社の資産を持つ</li><li>B社がA社の資産を持つ</li></ul><p>所有が効いてくるのは「話し合いが決裂したらどうなるか」という出発点です。資産の持ち主は、決裂しても自分の判断で資産を使えます。この差が交渉力の差になり、事前の投資意欲を変えます。</p><p>事例として、保険代理店が顧客名簿を持つ場合と保険会社が持つ場合の違いを論じています。ただしこれは理論の当てはめを示すための例です。統計で確かめた検証ではありません。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">所有とは「契約に書いていないことを決める権利」を持つこと</div><div class="dt"><p>契約には、事前に取り決めた個別の権利しか書けません。書かれていない事態が起きたとき、資産をどう使うかを決めるのは持ち主です。</p><p>著者たちは、この「書き残された部分の決定権」こそが所有の中身だと定義しました。全部書くのは費用がかかりすぎて現実には無理です。だからこの残りの権利の帰属が、結果を左右します。</p></div></div><div class="find"><div class="pt">持ち主は交渉で強くなり、そのぶん投資意欲が上がる</div><div class="dt"><p>事後の話し合いが決裂しても、持ち主は資産を自分の判断で使えます。したがって、取引で生まれた余りのうち多くを取り分として確保できます。</p><p>事前に頑張って投資した成果を、相手に持っていかれにくくなります。そのため持ち主は、契約に書けない投資にも積極的になります。これが所有の「得」です。</p></div></div><div class="find"><div class="pt">取り込まれた側は投資意欲を失う。これが所有の「損」</div><div class="dt"><p>一方が資産を持てば、もう一方は資産を持たない立場になります。持たない側は、自分が頑張って生んだ価値の多くを、持ち主に交渉で取られると予想します。そのため、契約に書けない投資を手控えます。</p><p>つまり所有を一方に移すと、片方の意欲が上がり、もう片方の意欲が下がります。取り込みの損は「取り込まれた側のやる気の低下」として、得と同じ理屈から出てきます。</p></div></div><div class="find"><div class="pt">誰が持つべきかは「どちらの投資がより大事か」で決まる</div><div class="dt"><p>結論は場合分けになります。</p><ul class="blist"><li>A社の投資が全体の価値をはるかに大きく左右するなら、A社がまとめて持つのがよい</li><li>B社の投資のほうが重要なら、B社が持つのがよい</li><li>両社の投資が同じくらい重要なら、別々のまま各自が自分の資産を持つのがよい</li></ul><p>どの形でも完全に理想的な投資にはならず、ゆがみは残ります。「どのゆがみが一番小さいか」で選ぶ、という発想です。</p></div></div><div class="find"><div class="pt">保険の顧客名簿の例：誰の努力が契約更新を左右するか</div><div class="dt"><p>保険では、独立した代理店が顧客名簿を持つ形と、保険会社が名簿を持つ形があります。著者たちは、この違いをモデルで説明しようとしました。</p><p>顧客をつなぎとめるのに代理店の日々の努力が効く商品なら、代理店が名簿を持つほうが努力を引き出せます。代理店の努力があまり効かない商品なら、会社が持つ形でも失うものが少なくなります。これは理論を当てはめた説明です。厳密な統計検証ではありません。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>出発点は「契約は必ず穴だらけになる」という事実です。起こりうる事態をすべて書き出すのは無理です。相手がどれだけ本気で投資したかを裁判所に証明するのも難しい。そのため、肝心な投資ほど契約で報いることができません。</p><p>すると、実際の取り分は事後の話し合いで決まります。話し合いでの強さを決めるのは「決裂したら自分はどうなるか」です。資産を持っていれば、決裂しても自分でそれを使って稼げます。持っていなければ、ほぼ手ぶらで終わります。</p><p>ここで事前の投資を考えます。投資して取引の価値を高めても、その果実の一部は話し合いで相手に渡ります。渡る割合が大きいほど、投資する気は失せます。資産を持つ側は渡す割合が小さいので、投資意欲が保たれます。</p><p>大事なのは、所有権は一つの資産について一人にしか与えられないことです。Aに権利を寄せれば、その分Bの立場は弱くなります。所有の配置は、片方の意欲を上げてもう片方の意欲を下げる、トレードオフになります。</p><p>だから「取り込めば取引の問題が解決する」とは言えません。取り込みは問題を消すのではありません。やる気を失う側を入れ替えているだけです。この視点が、当時の通説との最大の違いでした。</p><p>なお著者たちは、取り込んだ側が逆に投資しすぎるゆがみも起こりうると論じています。所有の配置は、意欲の多すぎ・少なすぎの両方に影響します。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>第一に、これは理論モデルです。前提に強い単純化があります。事後の話し合いは必ずまとまり、ムダが出ないと仮定しています。しかし現実には、揉めること自体の費用や交渉の決裂があります。ハートとムーアは2008年に、契約を「事後の不満の基準点」とみなす方向へ理論を修正しました。</p><p>第二に、「そもそも契約はなぜ穴だらけなのか」の土台が批判されました。マスキンとティロールは1999年に、当事者が事後の価値を正しく見通せるなら、工夫した取り決めで穴をかなり埋められると指摘しました。</p><p>第三に、ホルムストロームらは、会社を「資産の持ち主」だけで捉えすぎていると批判しました。実際の会社には、報酬・権限・評判といった資産以外の仕組みがあります。株主と経営者が別人である大企業にも、そのまま当てはまりにくい面があります。</p><p>第四に、実証は難しいとされます。取引費用の理論と予測を見分けにくいことをウィンストンが指摘しました。米国トラック業界を調べたベイカーとハバードの研究などで部分的な支持はあるものの、決着はついていません。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=The%20Costs%20and%20Benefits%20of%20Ownership" target="_blank" rel="noopener">Journal of Political Economyを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
