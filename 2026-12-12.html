@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-12-12</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>優良企業は「正しい経営」をするからこそ、新興の技術に敗れる</h1>
+  <p class="meta">Clayton M. Christensen / 1997 / イノベーション
+    <br>The Innovator&#x27;s Dilemma</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-12-12.html" data-title="優良企業は「正しい経営」をするからこそ、新興の技術に敗れる" data-kind="paper" data-date="2026-12-12" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">顧客に忠実な優良企業ほど、安く劣った新技術に足元を崩される</div>
+  <div class="hook"><p>この本が出るまでの通説では、大企業が新技術に負ける原因は経営側にあるとされていた。慢心、お役所的な組織、技術力の不足などである。</p><p>クリステンセンはこれを覆した。業界トップの企業は経営が下手だったから転落したのではない。顧客の声を聞き、利益率の高い事業に投資するという「教科書どおりの正しい経営」をしたからこそ転落した、と示した。</p><p>失敗の原因は無能ではなく、合理的な判断そのものにある。この逆説は、どんなに優れた会社にも当てはまり得る。</p><p>そのため「破壊的イノベーション」という言葉は、発表から四半世紀以上たった今も経営の議論で使われている。</p></div>
+
+  <h2>問い</h2>
+  <p>問いはこうである。よく経営され、技術にも強い業界トップの企業が、ある種の技術変化のときに限ってトップから落ちるのはなぜか。</p><p>これは見かけより難しい問いである。同じ企業が、他の難しい技術変化では先頭に立ち続けていたからだ。</p><p>つまり「技術力が足りなかった」では説明がつかない。「経営者が無能だった」という説明も、後から何にでも当てはまってしまい、何も説明しない。</p><p>優秀さと転落を同時に説明できる理屈が求められた。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>土台は、著者がハーバード・ビジネス・スクールで行った博士研究である。実証研究と事例研究を組み合わせている。</p><p>中心にあるのはハードディスク装置の業界の分析だ。</p><ul class="blist"><li>資料：業界誌「Disk/Trend Report」の記録</li><li>期間：1970年代半ばから1990年代前半</li><li>対象：業界のほぼ全企業と、各社が出した製品</li><li>指標：容量・大きさ・価格などの性能、各社の市場シェア、参入と撤退</li></ul><p>この記録をもとに、業界で起きた技術変化を一つずつ分類した。そのうえで、それぞれの変化でどの企業が先頭に立ったのかを追跡した。業界関係者への聞き取りも行っている。</p><p>ディスク業界を選んだのは、世代交代が速く、短い期間に多くの変化を観察できるからである。著者はこれを遺伝学のショウジョウバエになぞらえた。</p><p>一般化できるかを確かめるため、他の業界の事例も検討している。</p><ul class="blist"><li>掘削機：ワイヤー式から油圧式への移行</li><li>鉄鋼：大手高炉メーカーと小規模な電炉メーカー（ミニミル）</li><li>小売：百貨店とディスカウント店</li><li>オートバイ：ホンダの小型車の米国進出</li></ul><p>ただし、これらの事例は統計で検証したものではない。著者が理論に沿って選んで説明した事例である。この点は後で批判の的になった。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">技術の変化には「持続的」と「破壊的」の2種類がある</div><div class="dt"><p>持続的な技術とは、既存の顧客が重視する性能を高める技術である。ディスクなら、より大きな容量や速い読み書きがそれに当たる。</p><p>既存の大手は、持続的な技術ではほぼ常に先頭に立った。技術的に非常に難しい根本的な変化でも同じだった。</p><p>負けたのは破壊的な技術が現れたときに限られる。だから、差を生んだのは技術の難しさではない。その技術が誰に向けたものか、が分かれ目だった。</p></div></div><div class="find"><div class="pt">破壊的な技術は、最初は「劣った製品」として現れる</div><div class="dt"><p>破壊的な技術は、主流の顧客が重視する性能では劣る。その代わりに、小さい・安い・単純・使いやすい、といった別の価値を持つ。</p><p>ディスク装置では、直径が小さくなるたびにこれが起きた。</p><ul class="blist"><li>14インチ：大型汎用機向け</li><li>8インチ：ミニコンピュータ向け</li><li>5.25インチ：デスクトップのパソコン向け</li><li>3.5インチ：持ち運べるパソコン向け</li></ul><p>どの小型品も、出た当初は容量が小さかった。そのため、前の世代の主要顧客には不要とされた。最初に価値を認めたのは、まだ小さい新しい市場だった。</p></div></div><div class="find"><div class="pt">技術の進歩は、顧客が必要とする速さを追い越す</div><div class="dt"><p>技術の性能が上がる速さは、顧客が実際に使いこなせる性能の伸びより速い。著者はこの2本の伸びを図で並べて示した。</p><p>その結果、二つのことが起きる。</p><ul class="blist"><li>新しい技術が下から上がってきて、主流の顧客にとって「十分な性能」に届く</li><li>既存品は、顧客が求める以上の性能を持つ「過剰品質」になる</li></ul><p>こうなると、顧客が製品を選ぶ基準が変わる。性能ではなく、信頼性、手軽さ、価格で選ぶようになる。そこで、かつて劣っていた技術が主流の市場を奪う。</p></div></div><div class="find"><div class="pt">最良の顧客の声を聞くほど、破壊的技術を見送る</div><div class="dt"><p>大手が破壊的技術に気づかなかったわけではない。多くの場合、社内で試作品まで作っていた。</p><p>著者が挙げる例がシーゲイトである。同社の技術者は3.5インチの試作品を作った。しかし営業部門が主要顧客に見せると、関心を示されなかった。計画は見送られ、技術者の一部は退社してコナー・ペリフェラルズを創業した。</p><p>主要顧客が不要と言い、利益率も低い製品に投資しないのは、その時点では合理的な判断である。その合理性が、後の転落につながる。</p></div></div><div class="find"><div class="pt">対策は「市場の規模に見合った別組織」に任せること</div><div class="dt"><p>著者の処方箋は、破壊的技術を本体から切り離すことである。その技術を必要とする顧客がいる、小さな独立組織に担当させる。</p><p>その組織の条件は次の3つ。</p><ul class="blist"><li>小さな受注でも喜べる規模とコスト構造を持つ</li><li>本体の主要顧客や利益率の基準に縛られない</li><li>市場が分からない前提で、試行錯誤して学ぶ計画を立てる</li></ul><p>成功例として、本社から離れた場所に独立部門を置いて新世代に対応した企業の事例が挙げられている。反対に、本体の中で扱った企業の多くは、資源が回ってこずに失敗した。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>中心にある考え方は「価値のネットワーク」である。企業は、顧客、取引先、自社の費用構造がつながった網の中で動いている。何に価値があるかは、その網が決める。</p><p>大手の網の中では、破壊的技術は「劣っていて儲からない製品」に見える。網が違えば、同じ技術でも評価が逆になる。</p><p>次に「資源依存」という考え方がある。経営者は資源の配分を自分で決めているつもりでいる。しかし実際には、売上をもたらす顧客と、成長を求める投資家が配分を決めている。顧客が欲しがらない製品には、資金も人も回らない。</p><p>さらに、規模の問題が重なる。</p><ul class="blist"><li>大企業が成長率を保つには、大きな新市場が必要になる</li><li>生まれたばかりの市場は小さく、その必要を満たさない</li><li>存在しない市場は調査も予測もできず、社内の計画審査を通らない</li></ul><p>組織の中の力学も同じ方向に働く。社員は、出世につながる大きく確実な案件を選ぶ。利益率が高い上の市場へ移ることは、どの段階で見ても正しい判断に見える。</p><p>一方、新規参入者は費用構造が軽い。小さな市場でも十分に儲かる。そして、技術が性能を上げるにつれて、上の市場へ登ってくる。</p><p>大手が上へ逃げ、新興企業が下から追う。どちらも合理的に動いた結果として、気づいたときには主流の市場が入れ替わっている。これがジレンマの正体である。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>理論の出発点は、ディスク装置という一つの業界からの帰納である。他の業界の事例は著者が選んだもので、統計で検証したものではない。</p><p>もう一つの弱点は、「破壊的だったかどうか」が後からしか判定しにくいことだ。現在進行中の技術に当てはめると、予測を外しやすい。著者自身も2007年に、iPhoneは成功しにくいと述べて外している。</p><p>後年の主な批判は次のとおり。</p><ul class="blist"><li>歴史家ジル・レポア（2014年）：事例の選び方が恣意的で、大手が生き残った例を軽く扱っている</li><li>キングとバータルトグトフ（2015年）：著者が挙げた事例を検証し、理論の条件をすべて満たすものは一部にとどまったと報告</li><li>「破壊」という言葉が広がりすぎて、あらゆる新規事業に使われるようになった</li></ul><p>著者自身も修正を加えている。続編『イノベーションへの解』（2003年）では、破壊を二つに分けた。安さで下の市場を取る型と、新しい市場を作る型である。対象も、技術ではなく事業の仕組みとして捉え直した。2015年の論文では、Uberは破壊的イノベーションではないと述べている。</p><p>処方箋にも修正が入った。オライリーとタッシュマンらは、一つの会社の中で既存事業と新事業を両立させる「両利きの経営」を示した。切り離しは唯一の答えではないとされている。</p><p>また、新興企業が持てない販売網などを大手が握っている業界では、大手が生き残りやすいことも分かっている。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=The%20Innovator%27s%20Dilemma" target="_blank" rel="noopener">Harvard Business School Pressを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
