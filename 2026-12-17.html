@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-12-17</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>戦略は机上で「立てる」より、手を動かしながら「練り上げる」もの</h1>
+  <p class="meta">Henry Mintzberg / 1987 / 戦略
+    <br>Crafting Strategy</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-12-17.html" data-title="戦略は机上で「立てる」より、手を動かしながら「練り上げる」もの" data-kind="paper" data-date="2026-12-17" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">戦略は計画から生まれるだけでなく、行動の積み重ねからも形になる</div>
+  <div class="hook"><p>1980年代まで、戦略は経営トップと企画部門が分析して「立てる」ものとされていた。まず計画を作り、現場はそれを実行する。考える人と動く人を分けるのが正しいやり方だと考えられていた。</p><p>ミンツバーグはこの前提を崩した。実際の組織では、戦略の多くが計画どおりには実現しない。逆に、誰も計画していない行動の積み重ねから戦略が生まれることも多い。</p><p>今も引用されるのは、「計画しないで生まれる戦略」に名前を付けたからだ。名前が付いたことで、計画と現実のずれを失敗ではなく、そこから学ぶ材料として語れるようになった。</p></div>
+
+  <h2>問い</h2>
+  <p>問いは「戦略は実際にどうやって形づくられるのか」である。教科書が示す「こうあるべき」手順ではなく、組織の中で実際に起きていることを問うている。</p><p>この問いが難しいのは、戦略が目に見えないからだ。計画書は見えるが、それが本当に実行されたかは分からない。また、計画書に書かれていない一貫した動きも、外からは見えにくい。</p><p>だから、計画を読むだけでは足りない。組織が何十年にもわたって実際に何をしてきたかを追い、そこに一貫した型があるかを確かめる必要がある。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>この論文はHBRに載った実務家向けの論考で、新しいデータを統計で分析した論文ではない。主張の土台は、著者がマギル大学の研究グループと長年続けてきた事例研究である。</p><p>その研究では、一つの組織の行動を長い期間にわたって年表のように並べる。そして、意図した計画と実際の行動の流れを見比べる。追った対象には次のような組織が含まれる。</p><ul class="blist"><li>フォルクスワーゲン（自動車）</li><li>カナダの大手スーパー、スタインバーグ</li><li>カナダ国立映画制作庁</li><li>下着メーカーのカナディアン・レディ</li><li>エア・カナダ</li><li>ベトナム戦争での米国政府の戦略</li></ul><p>論文はこれらの研究結果を細かく報告していない。代わりに、印象的な出来事を例として拾い、論点を支えている。</p><p>論の組み立ては比喩から始まる。ろくろの前の陶芸家だ。陶芸家は過去の作品と手元の粘土の感触から、次の形を見つけていく。考えることと手を動かすことが分かれていない。</p><p>この比喩を出発点に、戦略づくりについての主張を順に示していく。したがって、ここでの結論は「検証済みの法則」ではない。事例から引き出した見方の提案として読むのが正確である。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">戦略には「将来の計画」と「過去の行動の型」の二つの顔がある</div><div class="dt"><p>人に戦略を尋ねると、たいてい計画として答える。ところが、過去に実際何をしたかを聞くと、行動に一貫した型が見えることが多い。</p><p>ミンツバーグは両方を戦略と呼ぶ。そのうえで、次のように区別した。</p><ul class="blist"><li>意図した戦略：最初に描いた計画</li><li>実現した戦略：結果として現れた行動の型</li><li>実現しなかった戦略：計画したが形にならなかった部分</li></ul><p>二つが一致することはむしろ少ない、というのが事例からの観察である。</p></div></div><div class="find"><div class="pt">戦略は意図しなくても、行動の積み重ねから「生まれる」</div><div class="dt"><p>計画どおり実現した戦略を「意図的な戦略」、計画なしに生まれた戦略を「創発的な戦略」と呼んだ。</p><p>例として国立映画制作庁がある。ある短編映画が予定より長くなり、結果として長編を作ることになった。それが繰り返されて、長編制作が組織の方向になった。誰も上から決めていない。</p><p>純粋にどちらか一方という戦略はほぼ無い。現実の戦略は、意図と創発が混ざった形をとる。</p></div></div><div class="find"><div class="pt">戦略はトップだけでなく、現場の思わぬところから育つ</div><div class="dt"><p>新しい方向は、現場の担当者が目の前の問題に対応する中から芽を出すことがある。ミンツバーグはこれを、庭の雑草が思わぬ場所に生えることにたとえた。</p><p>雑草は全部抜く必要はない。育てれば作物になるものもある。トップの役割は、すべての芽を事前に設計することではない。生えてきた芽を見分け、どれを育て、どれを抜くか判断することである。</p><p>また、トップが大枠だけ決め、中身は現場に任せる「傘型」のやり方もあると示した。</p></div></div><div class="find"><div class="pt">大きな方向転換は、長い安定期の後に短期間で一気に起きる</div><div class="dt"><p>事例を年表で見ると、戦略は少しずつ常に変わっているわけではない。多くの期間、組織は既存の戦略を続け、磨き込んでいる。</p><p>そして環境とのずれが大きくなったとき、短い期間で多くの要素がまとめて変わる。ミンツバーグはこれを「量子的な飛躍」と表現した。</p><p>そのため、毎年決まった時期に戦略を見直す年次計画は、変化のリズムと合わないことが多いと指摘している。</p></div></div><div class="find"><div class="pt">経営者の仕事は、安定を保ちつつ変化の兆しを見抜くこと</div><div class="dt"><p>論文の後半は、戦略を練り上げる経営者に必要なことをまとめている。</p><ul class="blist"><li>安定を管理する：大半の時期は戦略を変えず、実行に集中する</li><li>不連続を見抜く：環境の小さいが本質的な変化に気づく</li><li>事業を深く知る：数字の報告でなく、現場の感触として分かっている</li><li>型を管理する：生まれつつある型を見つけ、形になるのを助ける</li><li>変化と継続を両立させる：変えるべき所と守る所を見極める</li></ul><p>ここでの計画部門の役割は、戦略を生み出すことではない。決まった戦略を実行計画に落とし込む作業だとされる。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>中心にある理屈は「考えることと実行することは切り離せない」である。</p><p>分析だけで戦略を作る方法には、前提が二つある。</p><ul class="blist"><li>将来を十分に予測できる</li><li>必要な情報が、報告書の形でトップに集まる</li></ul><p>現実にはどちらも崩れやすい。環境は予測を超えて動く。また、本当に大事な情報は、顧客の反応や製品の手触りのような数字にならない形で現場にある。</p><p>そのため、計画を立てる人が現場から離れるほど、計画は現実からずれる。ずれた計画を実行側が押し通すと失敗する。だからといって実行側が勝手に修正すれば、計画は形だけになる。</p><p>陶芸家の比喩は、この問題の解き方を示している。手を動かすことで初めて分かることがある。分かったことが、次に何を作るかを変える。戦略も同じで、行動の結果から学び、その学びが次の戦略になる。</p><p>創発的な戦略が役に立つのはこのためである。現場の試行錯誤は、予測できない環境への小さな実験になっている。うまくいった実験が繰り返されると型になる。それが戦略として認識される。</p><p>ただし、創発だけでは組織はばらばらになる。だから、生まれた型を見つけて育てるか止めるかを決める役が要る。ミンツバーグは、その役を担うのが経営者だと考えた。</p><p>長い安定と短い転換が交互に来るのも、同じ理屈で説明される。一つの戦略を続けると効率は上がるが、環境とのずれも溜まる。ずれが限界を超えたとき、部分修正では追いつかなくなる。そこで一気に組み替えが起きる。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>まず、根拠が少数の事例研究であることに注意が要る。論文自体は事例を印象的に引用しているだけで、統計的に確かめてはいない。</p><p>次に、後年の大きな論争がある。ミンツバーグは1990年に計画重視の考え方を正面から批判した。これにアンゾフが1991年に反論した。主な批判点は次のとおり。</p><ul class="blist"><li>「創発」は戦略が無いことの言い訳に使われうる</li><li>組織がどう動いたかの説明はできても、どうすべきかの処方になりにくい</li><li>型は後から振り返って初めて見えるので、結果論になりやすい</li></ul><p>ホンダの米国バイク市場進出をめぐっても論争があった。計画の成果か、偶然からの学習かで解釈が分かれ、いまも決着していない。</p><p>一方で、後続研究が支持した部分もある。バーゲルマンはインテルを研究した。現場の生産配分の判断が先に半導体メモリ事業からの撤退を進めており、トップの決定は後追いだったと示した。</p><p>「長い安定と短い転換」も、組織変化の研究で別に論じられ、広く受け入れられた。</p><p>総じて、計画か創発かの二択ではなく、両者の組み合わせ方を問う方向へ議論は修正されていった。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=Crafting%20Strategy" target="_blank" rel="noopener">Harvard Business Reviewを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
