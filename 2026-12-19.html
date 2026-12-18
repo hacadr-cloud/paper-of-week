@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-12-19</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>組織は変われない——環境に合う型が残り、合わない型が消える</h1>
+  <p class="meta">Michael T. Hannan, John Freeman / 1977 / 組織
+    <br>The Population Ecology of Organizations</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-12-19.html" data-title="組織は変われない——環境に合う型が残り、合わない型が消える" data-kind="paper" data-date="2026-12-19" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">組織はそう変われず、社会の変化は組織の入れ替わりで起きる</div>
+  <div class="hook"><p>1970年代の組織論では「組織は環境に合わせて自分を作り変えられる」という考えが通説だった。経営者が状況を読んで構造を直せば生き残れる、という前提である。</p><p>この論文はその前提を疑った。組織は思っているほど変われない。社会全体で組織の姿が変わって見えるのは、古い型の組織が消えて新しい型の組織が生まれ、顔ぶれが入れ替わるからだ、という。</p><p>「個々の組織ではなく、組織の集団の顔ぶれの変化を見る」という視点の切り替えが、組織研究の大きな流れを一つ生んだ。半世紀近くたっても引用されるのはそのためである。</p></div>
+
+  <h2>問い</h2>
+  <p>論文が掲げた問いは「なぜ、これほど多くの種類の組織があるのか」である。つまり、社会にどんな型の組織がどれだけあるかを、何が決めているのかを問うている。</p><p>この問いが難しいのは、見た目が同じでも、背後の仕組みが2通り考えられるからだ。</p><ul class="blist"><li>各組織が環境に合わせて自分を変えた（適応）</li><li>合わない組織が消え、合う組織が新しく生まれた（選択）</li></ul><p>業界全体の姿が変わったとき、どちらが起きたのかは外から眺めただけでは見分けられない。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>この論文は**理論的な枠組みを示した概念論文**である。著者が自分でデータを集めて検証したものではない。実証は後に続く研究に任されている。</p><p>議論は次の3段階で組み立てられている。</p><ul class="blist"><li>「組織は柔軟に変われる」という前提を疑い、変化を妨げる力（構造的な慣性）を挙げていく</li><li>分析の単位を、個々の組織から「同じ型の組織の集まり」に移す</li><li>生物学の個体群生態学の考え方を借りて、どんな環境でどんな型が生き残るかを論じる</li></ul><p>借りてきた道具は主に2つある。</p><ul class="blist"><li>同じ資源を奪い合う種どうしで、数がどう増減するかを表す競争のモデル</li><li>生物がどれだけ幅広い環境で生きていけるかを扱う「生存域の幅」の理論（生物学者レビンスによる）</li></ul><p>根拠になっているのは、企業の事例を積み上げたものではない。生物学の理論からの類推と、論理の組み立てである。組織と生物を同じ論理で扱えるという前提がそもそも置かれていて、そこが後年の批判の的にもなった。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">組織の内側には、変化を妨げる強い慣性がある</div><div class="dt"><p>著者は、組織が変われない内側の理由を次のように整理した。</p><ul class="blist"><li>設備や専門の人材にすでに投じたお金は、別の用途に回しにくい</li><li>意思決定者のもとには、環境の情報が限られた形でしか届かない</li><li>資源の配分を変えると社内の力関係の釣り合いが崩れ、抵抗が起きる</li><li>過去のやり方が「当然の決まり」として固まり、変えることが正しくないと受け取られる</li></ul><p>どれも経営者の能力が足りないせいではない。組織というものの性質から生じる制約である。</p></div></div><div class="find"><div class="pt">外側の環境も、組織が変わることを縛っている</div><div class="dt"><p>外側からの制約として、著者は次を挙げた。</p><ul class="blist"><li>法律や資金の面で、新しい分野に入ること・古い分野から出ることに壁がある</li><li>環境の変化を正確に知るには費用がかかる</li><li>世間に認められた姿から外れると、支持や正統性を失う</li><li>1社にとって正しい戦略でも、全員が同じことをすると正しくなくなる</li></ul><p>最後の点は特に重要である。個々の組織が合理的に動いても、集団全体の結果が良くなるとは限らない。</p></div></div><div class="find"><div class="pt">見るべき単位は、個々の組織ではなく「同じ型の組織の集団」</div><div class="dt"><p>生物の「種」にあたるものとして、著者は「組織形態」を置いた。組織の設計図のようなものである。</p><ul class="blist"><li>公式の構造</li><li>活動のパターン</li><li>共有された規範</li></ul><p>同じ形態を持つ組織の集まりを分析の単位にすると、変化を「各組織が変わること」ではなく「集団の構成比が変わること」として捉えられる。その変化は、主に新しい組織の創業と既存の組織の廃業によって起きる。</p></div></div><div class="find"><div class="pt">競争が、存在できる組織の型の数に上限を設ける</div><div class="dt"><p>同じ資源に頼る型どうしは競争する。資源には限りがあるので、劣った型はやがて押し出される。</p><p>著者は社会学者ホーリーの「組織の姿は環境の姿を映す」という考えを引き継ぎ、こう論じた。釣り合いが取れた状態では、組織の型の数は、環境の中で区別できる資源や制約の種類の数を超えない。</p><p>つまり、組織の多様さは環境の多様さを映したものになる。環境の種類が少なくなれば、組織の型も絞られていく。</p></div></div><div class="find"><div class="pt">専門型と万能型のどちらが有利かは、環境の変わり方で決まる</div><div class="dt"><p>万能型は、どんな状況にも対応できるように余分な力を抱えている。そのぶん、ある一つの状況での効率は専門型に劣る。どちらが有利かは、環境が「どれだけ大きく」「どれだけ細かく」変わるかで決まる。</p><ul class="blist"><li>環境が安定していて予測できる → 専門型</li><li>変わっても状態どうしの差が小さい → 万能型</li><li>差が大きく、短い周期で頻繁に切り替わる → 専門型（不利な時期が短いので耐えられる）</li><li>差が大きく、一つの状態が長く続く → 万能型</li></ul><p>「不確実なら万能型が有利」とは限らない、という点がこの論文の直感に反する結論である。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>出発点は、慣性が「相対的なもの」だという考え方である。問題は組織が変われるかどうかではない。環境が変わる速さに対して、組織がどれだけ速く変われるかである。</p><p>環境の変化が組織の作り直しより速いと、適応は間に合わない。変わろうとしている途中で環境がさらに先に進んでしまうからだ。その場合、生き残るかどうかは、たまたまどの型を持っていたかで決まる。</p><p>では、集団全体ではどう変化が進むのか。</p><ul class="blist"><li>新しく創業する組織は、過去の設備やしがらみを持たないので、その時点で合う型をそのまま採り入れられる</li><li>合わない型の組織は、資源の奪い合いに負けて廃業していく</li><li>この入れ替わりが積み重なり、集団の構成が環境に合った形に近づく</li></ul><p>専門型と万能型の話も同じ理屈で説明できる。万能型は、どの状況でも使われない余分な力の費用を払い続ける。専門型は効率が良いが、合わない状況が長引くと持ちこたえられない。不利な時期が短ければ専門型が逃げ切り、長ければ万能型が勝つ。</p><p>著者は経営者の働きを否定しているわけではない。適応と選択は両立しうる。そのうえで、それまで見落とされてきた選択の側に光を当てるべきだと主張したのである。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>この論文は概念を示したもので、検証は後続の研究に任された。その後の展開と批判の主なものは次のとおり。</p><ul class="blist"><li>生物との類推への批判**：組織は生物の種ほど境界がはっきりせず、「組織形態」の定義もあいまいだという指摘が繰り返された。組織は合併や模倣や学習で姿を変えるので、遺伝のように型が固定されているわけでもない。</li><li>経営者の主体性を軽く見ているという批判**：戦略的な選択を重視する立場から、決定論に偏っていると批判され、論争が続いた。</li></ul><p>著者自身も枠組みを修正した。1984年の論文では、慣性を単なる欠陥としては扱わなくなった。確実に動き、説明責任を果たせる組織が選ばれた結果として、慣性が強くなる、と組み直したのである。さらに、大きな変革はかえって組織が潰れる危険を高めうるとも論じた。</p><p>実証の中心は、その後「組織の数そのもの」に着目するモデルに移った。数が少ないうちは世間に認められて創業が増え、増えすぎると競争で廃業が増える、というものである。ただし、検証の対象は長い記録が残る業界に偏りがちだった。また、変化を経験した組織ほど次の変化がしやすいという研究も出ており、慣性の強さは一様ではないと分かってきている。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=The%20Population%20Ecology%20of%20Organizations" target="_blank" rel="noopener">American Journal of Sociologyを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
