@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-12-26</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>部品が同じでも「つなぎ方」が変わると、強い会社ほど躓く</h1>
+  <p class="meta">Rebecca M. Henderson, Kim B. Clark / 1990 / イノベーション
+    <br>Architectural Innovation</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-12-26.html" data-title="部品が同じでも「つなぎ方」が変わると、強い会社ほど躓く" data-kind="paper" data-date="2026-12-26" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">会社を躓かせるのは新しい部品ではなく、組織に染みついた古いつなぎ方である。</div>
+  <div class="hook"><p>技術の変化は長く「小さな改良」と「抜本的な革新」の二つに分けて語られてきた。改良なら既存の大手が有利で、革新なら新参者が有利だという見方である。</p><p>ところが現実には、技術的には小さな変化なのに、業界の先頭にいた会社が総崩れになる例があった。二分法ではこれを説明できない。</p><p>この論文は「部品」と「部品のつなぎ方」を分けて考え、その謎を解いた。</p><p>引用され続けるのは、失敗の原因を怠慢や資金不足ではなく、成功が組織に刻んだ「ものの見方」に求めたからである。</p></div>
+
+  <h2>問い</h2>
+  <p>著者らの問いはこうである。なぜ、技術も人材も資金もある会社が、一見ささいな製品の変化に対応できないのか。</p><p>難しいのは、よくある説明が当てはまらない点だ。</p><ul class="blist"><li>必要な部品の技術は、すでに社内にある</li><li>新世代の製品にも、実際に投資している</li><li>それでも、出した製品が売れない</li></ul><p>「変化を無視した」「投資を惜しんだ」だけでは足りない。取り組んだのに失敗した理由を示す必要がある。</p><p>しかも当事者自身が、何を見落としたのかに気づいていない。外からも内からも見えにくい失敗なのである。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>この論文は、枠組みの提案と、一つの業界の実証研究を組み合わせたものである。</p><p>前半は論理の組み立てだ。製品を作るには二種類の知識が要る、という前提から出発する。</p><ul class="blist"><li>個々の部品についての知識</li><li>部品をどう組み合わせ、全体としてどう働かせるかの知識</li></ul><p>ここでは扇風機が説明用の例に使われる。天井に付ける大型の扇風機を作る会社にとって、持ち運べる小型機は、羽根やモーターといった部品がほぼ同じでも、つなぎ方が別物になる。</p><p>後半は実地調査である。対象は、半導体の回路を焼き付ける露光装置の業界だ。</p><ul class="blist"><li>調査期間：2年間の現地調査</li><li>対象の時期：1962年から1986年</li><li>数値の資料：製品開発ごとの研究開発費と売上</li><li>補足の資料：各開発の技術面と経営面の経緯、関係者への聞き取り</li></ul><p>この業界では装置の世代交代が繰り返され、そのたびに首位の会社が入れ替わった。著者らは各世代で部品とつなぎ方の何が変わり、旧来の大手がどう対応したかを追った。</p><p>注意したいのは、多数の業界を統計で比べた研究ではない点だ。一業界を深く追い、枠組みの説明力を示した研究である。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">革新は二つではなく、四つに分けられる</div><div class="dt"><p>著者らは「部品の中核となる考え方が変わるか」と「部品のつなぎ方が変わるか」の二軸で整理した。</p><ul class="blist"><li>改良型：どちらも変わらず、部品の性能が上がる</li><li>部品交換型：部品の原理は変わるが、つなぎ方は同じ</li><li>構造型：部品の原理は同じで、つなぎ方が変わる</li><li>抜本型：両方とも変わる</li></ul><p>部品交換型の例は、電話機のダイヤルが機械式から電子式に替わる変化である。</p><p>論文の主役は構造型だ。なお著者らは、四つは明確な区切りというより程度の差だと断っている。</p></div></div><div class="find"><div class="pt">構造型の変化は、既存企業の知識を半分だけ無効にする</div><div class="dt"><p>抜本的な革新では、手持ちの知識が役に立たないことが誰の目にも明らかになる。だから会社も身構える。</p><p>構造型の変化は違う。部品の知識は引き続き役に立ち、つなぎ方の知識だけが使えなくなる。</p><p>厄介なのは、どこまでが有効で、どこからが邪魔になるかを見分けにくいことだ。古い知識は単に無駄になるだけでなく、判断を誤らせる。</p><p>きっかけは、部品の大きさなど小さな変更であることが多い。それが部品同士の新しい影響関係を生む。</p></div></div><div class="find"><div class="pt">露光装置では、世代が替わるたびに首位が交代した</div><div class="dt"><p>調査した業界では、装置の方式がおおむね次の順に移った。</p><ul class="blist"><li>原版をウエハーに密着させる方式</li><li>わずかな隙間を空ける方式</li><li>光学系で投影し、走査して焼き付ける方式</li><li>小さな区画ごとに繰り返し焼き付ける方式</li><li>その方式の第二世代</li></ul><p>首位の顔ぶれは、コビルト、キヤノン、パーキンエルマー、GCA、ニコンと移っていった。</p><p>旧世代の大手は、多くの場合、次の世代にも投資していた。それでも成功はわずかだった。技術変化の中心は、部品よりも部品間の関係にあったというのが著者らの見立てである。</p></div></div><div class="find"><div class="pt">敗れた会社は、競合品を見ても違いに気づけなかった</div><div class="dt"><p>象徴的なのがカスパーの例である。密着方式の有力企業だった同社は、隙間を空ける方式の装置も手がけた。</p><p>密着方式では、隙間を作る仕組みは装置の一部品に近い扱いで済む。だが新方式では、隙間の精度が装置全体の性能を左右し、他の部分との関係も変わる。</p><p>同社はそれを旧製品の手直しとして扱い、うまくいかなかった。不具合の訴えも、顧客側の使い方の問題と受け止めた。</p><p>キヤノンの装置を調べた際も、自社製品の模倣と判断した。重要な違いは目の前にあったが、見えていなかった。</p></div></div><div class="find"><div class="pt">つなぎ方の知識は、組織の形と習慣に埋め込まれる</div><div class="dt"><p>つなぎ方の知識は、設計書に明記されるとは限らない。著者らは、それが組織の三つの場所に染み込むと論じた。</p><ul class="blist"><li>連絡の経路：誰と誰が日常的に話すか</li><li>情報のふるい：何を大事とみなし、何を聞き流すか</li><li>問題の解き方：困ったとき、まずどこを疑うか</li></ul><p>部門の分け方も、製品の構成に沿って決まりやすい。羽根の担当とモーターの担当が分かれる、という具合である。</p><p>つまり組織図や仕事の癖そのものが、過去の製品の写しになっている。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>出発点は、製品の標準形が固まる過程にある。業界の初期には、各社がさまざまな部品と組み合わせを試す。</p><p>やがて標準となる形が定まると、つなぎ方は議論の対象から外れる。競争の焦点は、決まった枠の中で部品を良くすることに移る。</p><p>すると組織は、その枠に合わせて効率化を進める。</p><ul class="blist"><li>毎回必要な相手とだけ話すようになる</li><li>大量の情報から、要るものだけを拾うようになる</li><li>過去に効いた解き方を、最初に試すようになる</li></ul><p>これは怠慢ではなく、合理的な学習である。毎回ゼロから考えずに済むから、速く安く作れる。安定した時期には、これが強みになる。</p><p>つなぎ方が変わると、同じ仕組みが裏目に出る。新しく話し合うべき部門の間には、経路がない。異変を示す情報は、ふるいで落とされる。</p><p>ここで既存企業は、二つの壁に順にぶつかる。</p><ul class="blist"><li>第一の壁：変化が構造的なものだと気づくこと</li><li>第二の壁：新しいつなぎ方の知識を作り、組織に根づかせること</li></ul><p>第一の壁が高いのは、部品が見慣れたものだからだ。変化は「いつもの改良」に見え、いつものやり方で処理される。</p><p>第二の壁も低くない。改良に慣れた組織が、試行錯誤で学ぶ状態に戻る必要がある。しかも古い経路やふるいを抱えたまま、作り替えなければならない。</p><p>新規参入者には、捨てるべき古い枠がない。知識の総量では劣っていても、新しいつなぎ方に合わせて最初から組織を作れる。この身軽さが差を生む。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>証拠の中心は、露光装置という一業界である。技術変化が速く、製品が複雑で、企業数も限られる。他業界に同じ強さで当てはまるとは限らない。</p><p>変化が構造型かどうかは、事後のほうが判定しやすい。何を部品とみなすかで分類も変わる。後の研究では、製品を階層で捉え、どの層の変化かを区別すべきだと指摘された。</p><p>別の説明も有力になった。</p><ul class="blist"><li>クリステンセンは、既存顧客の要求に資源配分が縛られる点を重視した</li><li>ヘンダーソン自身も1993年の論文で、投資の動機と組織の能力の両面を検討した</li></ul><p>組織の形が製品の形を写すという見方も、後に広く検証された。支持する結果は多いが、例外もある。自社で作らない部品の知識まで持ち、変化に備える企業も報告されている。</p><p>既存企業が必ず負ける、という法則として読むべきではない。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=Architectural%20Innovation" target="_blank" rel="noopener">Administrative Science Quarterlyを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
