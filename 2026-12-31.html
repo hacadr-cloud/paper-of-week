@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2026-12-31</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>儲かるかどうかは、業界よりも個々の事業の違いで決まる</h1>
+  <p class="meta">Richard P. Rumelt / 1991 / 戦略
+    <br>How Much Does Industry Matter?</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2026-12-31.html" data-title="儲かるかどうかは、業界よりも個々の事業の違いで決まる" data-kind="paper" data-date="2026-12-31" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">利益の続く差は、業界の間より、同じ業界の中にある。</div>
+  <div class="hook"><p>当時の経済学には「儲けは業界の構造で決まる」という有力な見方があった。競争相手が少なく、新規参入が難しい業界なら、中にいる会社はおおむね儲かるという考えだ。</p><p>1985年には経済学者シュマレンジーが、米国の大規模データでこの見方を支える結果を示した。ルメルトは同じ政府統計を複数年に広げて分析し直し、大きく異なる結論を出した。</p><p>続く利益の差は、業界の間より、同じ業界の中のほうがはるかに大きかった。「どこで戦うか」と「どう違うか」の重みを数字で比べた出発点として、今も引用され続けている。</p></div>
+
+  <h2>問い</h2>
+  <p>問いは題名のとおり「業界はどれほど重要か」である。事業ごとの利益率のばらつきを分解し、それぞれの要因が何割を占めるのかを測ろうとした。</p><p>難しいのは、一つの事業の利益率に複数の要因が混ざることだ。</p><ul class="blist"><li>属する業界の良し悪し</li><li>親会社の力</li><li>その年の景気</li><li>その事業だけが持つ強みや弱み</li><li>一時的な運、不運</li></ul><p>一年分の数字では、事業固有の実力と、その年だけの偶然を区別できない。業界の好調も、ずっと続くものか、その年限りかが分からない。</p><p>ルメルトは「続く差」と「揺れる差」を分けることを、問いの中心に置いた。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>これは実際のデータを使った実証研究である。新しく聞き取りや実験をしたのではなく、米国の連邦取引委員会が集めた統計を分析した。</p><p>この統計の特長は、会社全体ではなく、会社の中の事業ごとに利益が分かることだ。多角化した会社でも、業界の影響と親会社の影響を分けて考えられる。</p><ul class="blist"><li>対象：米国の大手製造業の会社が営む各事業</li><li>期間：1974〜1977年の4年間</li><li>指標：総資産に対する利益の割合</li><li>手法：利益率のばらつきを要因ごとに分ける統計手法</li></ul><p>標本は二つ用意された。一つは、シュマレンジーの研究に合わせて、ごく小さな事業を除いたもの。もう一つは、小さな事業も加えたものである。</p><p>ばらつきは、主に次の要因に分けられた。</p><ul class="blist"><li>業界の続く影響</li><li>業界の、年ごとに揺れる影響</li><li>全体に共通する年の影響</li><li>親会社の影響</li><li>事業固有の続く影響</li><li>残りの、説明できない揺れ</li></ul><p>決め手は、同じ事業を複数年追ったことだ。毎年くり返し現れる差なら事業固有の差、一年で消える差なら一時的な揺れと見分けられる。</p><p>ただし、この研究が測ったのは差の「大きさ」である。事業固有の差が何から生まれるのか、その中身までは調べていない。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">最も大きいのは、事業ごとに続く差だった</div><div class="dt"><p>利益率のばらつきのうち、事業固有の続く差が約44〜46%を占めた。二つの標本のどちらでも、続く要因の中で飛び抜けて大きかった。</p><p>これは、同じ業界にいて、同じ年の景気を受け、親会社の影響を除いてもなお残る差である。しかも一年限りではなく、観察した期間を通じて続く傾向があった。</p><p>つまり、同じ業界の会社は似たような利益率に落ち着く、という見方は当てはまらなかった。業界の平均値は、個々の事業の儲けをあまり語らない。</p></div></div><div class="find"><div class="pt">業界の続く影響は、思われていたより小さかった</div><div class="dt"><p>どの業界にいるかによる続く差は、ばらつき全体の約4〜8%にとどまった。小さな事業を加えた標本では約4%、除いた標本では約8%である。</p><p>除いた標本で比べると、事業固有の続く差は、業界の続く差の6倍近い。</p><p>ただし、業界の影響はゼロではない。平均して儲かりやすい業界と、儲かりにくい業界は存在する。この結果が示すのは、その差より業界内部の差のほうがずっと大きいということだ。</p></div></div><div class="find"><div class="pt">業界の影響の半分前後は、長続きしない</div><div class="dt"><p>業界の影響には、年によって変わる部分もあった。その大きさは全体の約5〜8%で、続く影響と同じくらいか、やや大きい。</p><p>一年だけを見て「この業界は儲かる」と判断すると、二つのものを混同する。</p><ul class="blist"><li>もともと儲かりやすいという、続く性質</li><li>その年の需要や価格による、一時的な追い風</li></ul><p>シュマレンジーの分析は1975年の一年分だった。そのため、業界の影響は約2割と出たものの、続く部分がどれだけかは区別できなかった。ルメルトの分析は、その内訳を示した。</p></div></div><div class="find"><div class="pt">親会社による差は、ごくわずかだった</div><div class="dt"><p>どの会社の傘下にあるかによる差は、約1〜2%しかなかった。優れた本社の下では、どの事業もそろって儲かる、という姿はほとんど見えなかった。</p><p>これは多角化を考えるうえで意外な結果だった。本社の経営力や企業文化が全事業を底上げするなら、同じ会社の事業は利益率が似てくるはずだからだ。</p><p>ただし、本社が無意味だと証明されたわけではない。ここで測れるのは、傘下の事業に共通して表れる差である。特定の事業だけを良くした効果は、事業固有の差に入りうる。</p></div></div><div class="find"><div class="pt">説明のつかない揺れも、大きく残った</div><div class="dt"><p>どの要因にも割り振れない年ごとの揺れが、約37〜45%あった。事業固有の続く差に並ぶ大きさである。</p><p>ここには、さまざまなものが混ざっていると考えられる。</p><ul class="blist"><li>一時的な運、不運</li><li>その年だけの出来事</li><li>会計処理による数字のぶれ</li></ul><p>したがって、「業界で決まらないなら、残りはすべて経営の実力だ」とは言えない。ある一年の好業績には、翌年には消える部分がかなり含まれうる。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>出発点は、業界の構造だけで利益が決まる場合に何が見えるはずか、である。参入の難しさや競争のゆるさは、その業界の会社が広く分け合う恩恵だ。</p><p>それが利益の主な源なら、同じ業界の事業は似た利益率になり、差は業界と業界の間に表れる。ところが実際には、大きな差は業界の内側にあった。</p><p>すると、利益の主な源は、業界全体で共有されるものではなく、個々の事業に属するものだと考えられる。</p><p>次の疑問は、なぜその差が消えないのかだ。儲かるやり方を他社がすぐまねできるなら、差はやがて縮むはずである。</p><p>差が続くなら、まねを妨げる何かがあることになる。ルメルトは以前の著作でも、この「まねを妨げる仕組み」を論じていた。一般に、次のようなものが挙げられる。</p><ul class="blist"><li>長い時間をかけて積み上げた技能や経験</li><li>顧客からの評判や、築いてきた関係</li><li>特許や、手に入りにくい立地、資源</li><li>何が成功の原因か、外からは分からないこと</li></ul><p>こうしたものは、同じ業界にいるだけでは手に入らない。だから同業でも、持つ事業と持たない事業の差が残る。</p><p>逆向きの差も同じように続く。古い設備や不利な契約、染みついたやり方は、簡単には捨てられない。事業固有の差には、強みだけでなく、抜け出せない弱みも含まれる。</p><p>注意したいのは、この説明の位置づけだ。データが直接示したのは「続く差が事業ごとにある」ことまでである。まねの難しさが原因だという部分は、結果と合う理論上の解釈で、この論文が個別に確かめたものではない。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>まず、データの範囲が限られる。1970年代半ばの米国の、大手の製造業である。サービス業や小売業、中小企業、他の国に、同じ割合が当てはまる保証はない。</p><p>後続の研究は、割合を修正してきた。</p><ul class="blist"><li>マクガハンとポーター（1997年）は製造業以外も含めて分析し、業界の影響を約19%とした。業種によって重みが大きく違うことも示した。</li><li>ロークバートら（1996年）は、親会社の影響をはるかに大きく見積もった。</li><li>ハワウィニら（2003年）は、飛び抜けて良い会社と悪い会社を除くと、業界の比重が増すと論じた。</li></ul><p>手法への批判もある。ばらつきに占める割合が小さくても、実際の影響まで同じ比率で小さいとは限らない。割合の数字は、重要さをそのまま表す物差しではない。</p><p>それでも、事業固有の差が業界の差より大きいという傾向は、多くの後続研究で支持された。揺らいだのは順位より、業界と親会社の影響を「ごく小さい」とした部分である。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=How%20Much%20Does%20Industry%20Matter%3F" target="_blank" rel="noopener">Strategic Management Journalを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
