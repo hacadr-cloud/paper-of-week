@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>今週の論文 2027-01-02</title>
+<style>
+  :root{
+    --ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19; --muted:#6C665C;
+    --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;
+    --sans: system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1; --muted:#A79F93;
+      --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  }
+  :root[data-theme="light"]{--ground:#FBFAF8; --card:#FFFFFF; --line:#E8E4DC; --ink:#1E1C19;
+    --muted:#6C665C; --faint:#9A9389; --accent:#7A5C2E; --accent-bg:#F5EFE3;}
+  :root[data-theme="dark"]{--ground:#14130F; --card:#1C1A16; --line:#2E2A24; --ink:#EDE9E1;
+    --muted:#A79F93; --faint:#7C7468; --accent:#C9A468; --accent-bg:#252017;}
+  /* Phone-first, same scale as the weekly digest: 16px body, no justify (it opens rivers in
+     Japanese at narrow widths), generous side padding, tappable links. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;
+    line-height:1.9;-webkit-font-smoothing:antialiased;padding:1.5rem 1.15rem 4rem;
+    min-height:100vh}
+  .inner{max-width:34rem;margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
+    margin:0 0 .5rem}
+  h1{font-size:1.34rem;font-weight:700;line-height:1.55;margin:0 0 .5rem;text-wrap:balance}
+  .meta{font-size:.84rem;color:var(--muted);margin:0 0 1.15rem;line-height:1.75}
+  .oneline{background:var(--accent-bg);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:.9rem .95rem;font-size:1rem;font-weight:600;
+    line-height:1.8;margin:0 0 1.5rem}
+  .hook{font-size:1rem;color:var(--ink);margin:0 0 1.9rem}
+  /* 本文中の小見出し（h2 のセクション見出しより一段下） */
+  .sh{font-size:.95rem;font-weight:700;color:var(--ink);margin:1.4rem 0 .55rem;
+    padding-left:.6rem;border-left:3px solid var(--accent);line-height:1.6}
+  .sh:first-child{margin-top:0}
+  .blist{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;
+    gap:.5rem}
+  .blist li{position:relative;padding-left:1.1rem;line-height:1.85;font-size:.97rem}
+  .blist li::before{content:"";position:absolute;left:.2rem;top:.78em;width:.32rem;
+    height:.32rem;border-radius:50%;background:var(--accent)}
+  .find .dt p, .app .ac p{margin:0 0 .6rem}
+  .find .dt p:last-child, .app .ac p:last-child{margin-bottom:0}
+  h2{font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+    margin:2rem 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+  p{margin:0 0 .95rem;font-size:1rem}
+  p:last-child{margin-bottom:0}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem .95rem;margin-bottom:.75rem}
+  .find .pt{font-size:1rem;font-weight:700;line-height:1.65;margin-bottom:.4rem}
+  .find .dt{font-size:.94rem;color:var(--muted);line-height:1.85}
+  .apply{display:flex;flex-direction:column;gap:.75rem}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem}
+  .app .sc{font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.06em;
+    margin-bottom:.35rem}
+  .app .ac{font-size:.97rem;line-height:1.85}
+  .limits{background:var(--card);border:1px dashed var(--line);border-radius:12px;
+    padding:1rem .95rem;font-size:.95rem;color:var(--muted);line-height:1.85}
+  .src{display:inline-block;margin-top:1.7rem;font-size:.86rem;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:9px;
+    padding:.6rem .8rem;line-height:1.5;word-break:break-word}
+  .src:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-size:.78rem;color:var(--faint);line-height:1.7}
+  a:focus-visible,.src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.fav{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:0 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink-mut,#6b7280);
+  border:1px solid var(--line,#e5e7eb);line-height:1;}
+.fav:hover{border-color:#f0b429;color:#b26b00;}
+.fav[aria-pressed="true"]{background:#fff8e6;border-color:#f0b429;color:#b26b00;}
+.fav .ic{font-size:16px;line-height:1;}
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.fav-bar a.all{font-size:13.5px;color:var(--ink-mut,#6b7280);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;}
+.fav-bar a.all:hover{text-decoration:underline;}
+.fav-mini{appearance:none;-webkit-appearance:none;cursor:pointer;background:none;border:0;
+  padding:6px 8px;margin-left:2px;font-size:15px;line-height:1;color:#c3c8d0;
+  min-width:36px;min-height:36px;}
+.fav-mini[aria-pressed="true"]{color:#f0b429;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <p class="eyebrow">Paper of the week</p>
+  <h1>環境が違えば、部門の分け方も、まとめ方も変わる</h1>
+  <p class="meta">Paul R. Lawrence, Jay W. Lorsch / 1967 / 組織
+    <br>Differentiation and Integration in Complex Organizations</p>
+  <div class="fav-bar"><button class="fav" data-fav data-url="https://hacadr-cloud.github.io/paper-of-week/2027-01-02.html" data-title="環境が違えば、部門の分け方も、まとめ方も変わる" data-kind="paper" data-date="2027-01-02" aria-pressed="false"><span class="ic">☆</span><span class="tx">あとで読む</span></button><a class="all" href="favorites.html">保存した記事を見る →</a></div>
+  <div class="oneline">部門の違いは消すのではなく、残したまま束ねる。その加減は環境が決める。</div>
+  <div class="hook"><p>当時の経営学には、どの会社にも効く「唯一最善の組織」があるという考えが根強くありました。権限と規則を重んじる派と、参加と人間関係を重んじる派が、正解を争っていたのです。</p><p>この論文は、争いの土俵そのものを動かしました。どちらが正しいかは、その部門が向き合う環境しだいだと示したのです。</p><p>読み継がれる理由は、もう一つあります。部門間の対立を性格や努力の問題ではなく、仕事の違いから生まれる構造の問題として説明したことです。分業と協力の両立は、組織がある限り消えない課題です。</p></div>
+
+  <h2>問い</h2>
+  <p>中心の問いは、環境の求めに対して、組織の内側がどうなっていれば業績が上がるのか、です。著者らはこれを二つに分けました。</p><ul class="blist"><li>各部門は、担当する環境に合わせてどれだけ違っているべきか</li><li>違ってしまった部門を、どうやって一つの成果に束ねるのか</li></ul><p>難しいのは、二つが引っ張り合うからです。部門が専門に徹するほど、考え方がずれて協力しにくくなります。</p><p>協力を優先して全員を似せれば、今度は各部門が自分の相手にうまく対応できません。両立する会社はあるのか、あるなら何が違うのか。そこが問われました。</p>
+
+  <h2>どう組み立てられているか</h2>
+  <p>これは、実際の会社を比べた実証研究です。ただし大量の統計調査ではなく、少数の会社を詳しく比べる方法をとっています。</p><p>対象は、同じ産業環境で事業を営む6つの組織です。プラスチックを扱う化学系の事業で、技術と市場の変化が速い業界でした。環境をそろえたうえで、業績の差と内部の差を照らし合わせる設計です。</p><p>情報は、管理職への質問票と面接で集めました。部門ごとの違いは、次の4点で測っています。</p><ul class="blist"><li>規則や階層など、仕組みの堅さ</li><li>何を目標として重く見るか</li><li>どれくらい先の成果を見て働くか</li><li>仕事優先か、人間関係優先か</li></ul><p>部門が向き合う環境は、市場、技術と採算、科学の3つに分け、それぞれの「確かさ」を評価しました。さらに、部門間の協力の質を管理職に尋ねています。</p><p>業績は、利益、売上、新製品に関する近年の実績などで見ています。</p><p>注意点が一つあります。この論文が比べたのは、一つの業界の中の会社です。食品や容器の業界まで広げた比較は、同じ年に出た著書『Organization and Environment』で示されました。</p>
+
+  <h2>主張の中身</h2>
+  <div class="find"><div class="pt">部門は、担当する環境に合わせて別の性格を持つ</div><div class="dt"><p>著者らのいう「分化」は、単に部署を分けることではありません。部署ごとに、働き方や物の見方まで違ってくることを指します。</p><p>違いを生むのは、相手にする環境の確かさです。確かさは主に次の点で捉えられました。</p><ul class="blist"><li>手に入る情報がどれだけ明確か</li><li>原因と結果の関係がどれだけ読めるか</li><li>結果が分かるまでどれだけかかるか</li></ul><p>製造は条件が比較的読めるため、規則や手順が堅くなりやすい。基礎研究は答えが見えにくく、結果も遅いので、緩い仕組みと長い時間感覚になじみます。</p></div></div><div class="find"><div class="pt">違いが大きい部門どうしほど、協力は難しくなる</div><div class="dt"><p>「統合」とは、会社の仕事を成し遂げるために、部門の努力を一つにまとめることです。著者らは、分化と統合が基本的に逆向きに働くと見ました。</p><p>実際、同じ会社の中で部門の組み合わせを比べると、性格の差が大きい組ほど協力の質が下がる傾向がありました。</p><p>営業は顧客の反応を、製造は原価と効率を、研究は科学的な知見を重く見ます。同じ製品の話でも、急ぐ理由も良し悪しの基準も違います。摩擦は、各部門が役目に忠実であることからも生まれるのです。</p></div></div><div class="find"><div class="pt">業績の高い会社は、違いと協力を両立していた</div><div class="dt"><p>二つが逆向きなら、どちらかを諦めるしかないように見えます。ところが業績の上位にいた会社は、部門の違いが大きく、しかも協力の質も高い状態にありました。</p><p>業績の低い会社では、少なくともどちらかが不足する傾向がありました。</p><ul class="blist"><li>違いが足りず、各部門が環境に応えきれない</li><li>違いはあるが、束ねきれない</li></ul><p>つまり、仲の良さだけでも、専門性の高さだけでも足りません。この業界の環境は、両方を同時に求めていたというのが著者らの読みです。</p></div></div><div class="find"><div class="pt">両立には、束ねることを仕事とする役割が要る</div><div class="dt"><p>変化の速いこの業界では、上司の裁定や書類のやり取りだけでは調整が追いつきません。そこで各社は、部門をつなぐ専任の部署や、部門をまたぐチームを置いていました。</p><p>ただし、置けば効くわけではありません。働く条件として、次の点が挙げられます。</p><ul class="blist"><li>つなぎ役の物の見方が、各部門の中間にある</li><li>肩書きだけでなく、知識と能力で影響力を持つ</li><li>一部門の成績でなく、全体の成果で報われると感じている</li></ul><p>営業寄りのつなぎ役は、研究から見れば営業の代弁者にすぎません。中間に立てることが信頼の土台になります。</p></div></div><div class="find"><div class="pt">対立は、隠さず正面から解くほうが成果につながる</div><div class="dt"><p>協力の質は、仕組みの有無だけでは決まりません。食い違いをどう処理するかが大きく関わっていました。著者らは処理の仕方を、主に3つに分けています。</p><ul class="blist"><li>事実と意見を出し合い、解けるまで向き合う</li><li>角が立たないよう、なだめて済ませる</li><li>権限や力で押し切る</li></ul><p>業績の高い会社では、1つ目の正面から向き合うやり方が目立ちました。</p><p>もう一つの条件は、決める力の置き場所です。必要な知識を持つ階層に影響力がなければ、話し合っても結論が実行に移りません。</p></div></div>
+
+  <h2>なぜそうなるのか</h2>
+  <p>出発点は、会社を「環境とやり取りして生きるもの」と見ることです。会社が大きくなると、一人や一部門では環境の全体を扱えません。そこで環境を切り分け、部門ごとに受け持ちます。</p><p>切り分けた先の環境は、性質が同じではありません。工程の改善は結果が早く出ますが、基礎研究の成否は長く分かりません。扱う問題が違えば、有効な仕事の進め方も違ってきます。</p><p>答えが読める仕事では、手順を決めて守るほうが速く正確です。答えが読めない仕事で手順を固めると、新しい情報を取り込めず、試行錯誤が止まります。だから良い部門ほど、自分の環境に似た形になります。</p><p>しかし、その適応には副作用があります。毎日違う相手と違う時間軸で働く人は、何を急ぎ、何を成果と呼ぶかまで変わります。部門の壁は、適応がうまく進んだ結果でもあるのです。</p><p>一方、顧客に届く製品は一つです。新製品には、市場の要望、技術の可能性、製造の採算がそろわなければなりません。変化が速いほど、このすり合わせは頻繁になり、前例では片づかなくなります。</p><p>ここで違いを薄めて協力を得ようとすると、各部門の対応力が落ちます。著者らの答えは、違いを残したまま、橋を架ける力を別に用意することでした。</p><p>必要な橋の強さは、違いの大きさで変わります。</p><ul class="blist"><li>違いが小さければ、上司の判断や計画で足りる</li><li>違いが大きければ、専任のつなぎ役やチームが要る</li><li>どちらの場合も、対立を表に出して解く習慣が支えになる</li></ul><p>組織の形に唯一の正解がないのは、このためです。環境が求める違いの大きさと、束ねる必要の強さが、会社ごとに異なるからです。</p>
+
+  <h2>どこまで言えるか</h2>
+  <div class="limits"><p>まず、対象は一業界の6組織です。著書で他の業界を加えても、会社の数は多くありません。一時点の比較が中心なので、組織の形が業績を生んだのか、好業績が組織の余裕を生んだのかは決めきれません。</p><p>後年の主な批判と修正は、次のとおりです。</p><ul class="blist"><li>環境の不確かさの測り方に、信頼性の疑いが出た。1970年代にトシらやダウニーらが検証し、客観的な指標などとの一致の弱さを指摘した</li><li>環境が組織を決めるという見方に、チャイルドが1972年に異を唱えた。経営者は環境や組織の形を選ぶ余地も持つ、という主張である</li><li>環境と組織の「適合」が業績を高めるという考え方は、定義や検証方法の曖昧さも批判された</li></ul><p>それでも、分けることと束ねることを一組で考える視点は残りました。細かな数値の法則ではなく、組織を診断する枠組みとして受け取るのが妥当です。</p></div>
+
+  <a class="src" href="https://scholar.google.com/scholar?q=Differentiation%20and%20Integration%20in%20Complex%20Organizations" target="_blank" rel="noopener">Administrative Science Quarterlyを探す ↗</a>
+  <footer>経営学の古典を実務家向けに解説したものです。解釈は本記事によるもので、原典の記述
+  そのものではありません。判断の前に原典をご確認ください。</footer>
+</div></div>
+<script>
+(function(){
+  var KEY = "lsm-favs-v1";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                   catch(e){ return []; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function has(url){ return load().some(function(x){ return x.url === url; }); }
+  function paint(b){
+    var on = has(b.dataset.url);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var ic = b.querySelector(".ic"), tx = b.querySelector(".tx");
+    if (ic) ic.textContent = on ? "\u2605" : "\u2606";
+    if (tx) tx.textContent = on ? "保存済み" : "あとで読む";
+    if (!ic && !tx) b.textContent = on ? "\u2605" : "\u2606";
+  }
+  function toggle(b){
+    var d = b.dataset, list = load(), i = list.findIndex(function(x){ return x.url === d.url; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({url:d.url, title:d.title||d.url, kind:d.kind||"", date:d.date||"",
+                       note:d.note||"", saved:new Date().toISOString().slice(0,10)});
+    save(list); paint(b);
+    if (window.renderFavs) window.renderFavs();
+  }
+  function wire(){
+    var bs = document.querySelectorAll("[data-fav]");
+    for (var i = 0; i < bs.length; i++){
+      (function(b){ paint(b); b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation(); toggle(b); }); })(bs[i]);
+    }
+  }
+  window.favStore = {load:load, save:save, has:has};
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
+</body>
+</html>
